@@ -1,0 +1,18 @@
+{
+  "name": "Flosse — Konjunktiv I",
+  "short_name": "Flosse",
+  "description": "Interaktywna powtórka z Konjunktiv I przed kartkówką.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d9ecf8",
+  "theme_color": "#87cdfa",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

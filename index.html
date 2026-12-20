@@ -2,8 +2,15 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Flosse — Konjunktiv I</title>
+  <meta name="theme-color" content="#87cdfa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Flosse">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0px; background: #d9ecf8; color: white; font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
@@ -39,7 +46,7 @@
     #v1 main.subview-active {
       justify-content: flex-start;
       gap: 22px;
-      padding-bottom: 56px;
+      padding-bottom: 96px;
     }
     #v1 nav, #v1 .hero, #v1 .tiles {
       width: 100%;
@@ -97,29 +104,21 @@
 
     .hidden { display: none !important; }
 
-    /* Sub-view glass UI using exact Flosse visual language */
+    /* Sub-view UI */
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .nav-pill {
       font-size: 13px;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 26px;
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.85);
       color: var(--ink);
     }
-    .nav-pill.active {
-      background: var(--accent);
-      color: white;
-      border-color: transparent;
-    }
+    .nav-pill.active { background: var(--accent); color: white; border-color: transparent; }
 
     .subview-wrap { width: 100%; max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-    .panel {
-      background: rgba(255, 255, 255, 0.90);
-      padding: 24px 26px;
-      color: var(--ink);
-    }
+    .panel { background: rgba(255, 255, 255, 0.91); padding: 24px 26px; color: var(--ink); }
     .panel p { margin: 8px 0 0; opacity: 0.9; font-size: 15px; }
     .panel-head {
       display: flex;
@@ -132,11 +131,12 @@
       border-bottom: 1px solid rgba(18, 50, 82, 0.12);
     }
     .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .subtab-group-label { width: 100%; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; margin-top: 4px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .subcard {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(18, 50, 82, 0.08);
       border-radius: 18px;
       padding: 16px 18px;
     }
@@ -160,6 +160,24 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
     }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(17, 105, 220, 0.08);
+      border: 1px solid rgba(17, 105, 220, 0.2);
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .word-bank span {
+      background: white;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 50, 82, 0.14);
+    }
     .badge-warn {
       display: inline-block;
       font-size: 12px;
@@ -178,18 +196,11 @@
     .table-wrap { overflow-x: auto; }
     table.flosse-tbl { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
     table.flosse-tbl th {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      opacity: 0.72;
-      padding: 10px 10px 10px 0;
-      border-bottom: 1px solid rgba(18, 50, 82, 0.14);
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.72;
+      padding: 10px 10px 10px 0; border-bottom: 1px solid rgba(18, 50, 82, 0.14);
     }
     table.flosse-tbl td {
-      padding: 10px 10px 10px 0;
-      border-bottom: 1px solid rgba(18, 50, 82, 0.08);
-      vertical-align: top;
-      line-height: 1.45;
+      padding: 10px 10px 10px 0; border-bottom: 1px solid rgba(18, 50, 82, 0.08); vertical-align: top; line-height: 1.45;
     }
     table.flosse-tbl tr.row-hl td { background: rgba(17, 105, 220, 0.07); }
 
@@ -201,18 +212,9 @@
     .fc-inner { position: relative; width: 100%; min-height: 230px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
     .fc-inner.flipped { transform: rotateY(180deg); }
     .fc-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 24px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: white; border: 1px solid rgba(18, 50, 82, 0.1); border-radius: 24px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; text-align: center;
       box-shadow: rgba(23, 50, 101, 0.08) 0px 12px 30px;
     }
     .fc-back { transform: rotateY(180deg); border-color: rgba(17, 105, 220, 0.35); }
@@ -221,109 +223,102 @@
     .fc-sub { font-size: 13px; opacity: 0.75; line-height: 1.45; }
     .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 
+    /* Rapid K1 vs K2 Trainer */
+    .trainer-box {
+      max-width: 660px; margin: 8px auto 0; background: white; border: 1px solid rgba(18, 50, 82, 0.1);
+      border-radius: 24px; padding: 26px; text-align: center; display: flex; flex-direction: column; gap: 16px;
+      box-shadow: rgba(23, 50, 101, 0.07) 0px 10px 26px;
+    }
+    .trainer-prompt { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+    .trainer-ctx { font-size: 14px; opacity: 0.76; }
+    .trainer-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .trainer-btn {
+      padding: 16px 18px; border-radius: 18px; font-size: 15px; font-weight: 700; text-align: center;
+      background: rgba(17, 105, 220, 0.08); border: 2px solid rgba(17, 105, 220, 0.22); color: var(--ink);
+    }
+    .trainer-btn.t-ok { background: rgba(15, 118, 68, 0.12); border-color: #0f7644; color: #0f7644; }
+    .trainer-btn.t-err { background: rgba(180, 35, 24, 0.12); border-color: #b42318; color: #b42318; }
+
     /* Cloze & Quiz Inputs */
     .cloze-body { font-size: 15px; line-height: 2.35; }
     .gap-wrap { display: inline-flex; align-items: baseline; gap: 4px; margin: 0 2px; }
     .gap-input {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(18, 50, 82, 0.22);
+      background: white;
+      border: 1px solid rgba(18, 50, 82, 0.24);
       border-bottom: 2px solid rgba(17, 105, 220, 0.55);
       border-radius: 8px;
       padding: 3px 8px;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 650;
-      color: var(--ink);
-      width: 118px;
-      line-height: 1.4;
+      font: inherit; font-size: 14px; font-weight: 650; color: var(--ink);
+      width: 118px; line-height: 1.4;
     }
-    .gap-input.w-sm { width: 82px; }
-    .gap-input.w-md { width: 122px; }
-    .gap-input.w-lg { width: 156px; }
+    .gap-input.w-sm { width: 88px; }
+    .gap-input.w-md { width: 126px; }
+    .gap-input.w-lg { width: 160px; }
     .gap-input.w-full { width: 100%; padding: 8px 12px; }
-    .gap-input.w-flex { flex: 1; min-width: 220px; padding: 7px 12px; }
+    .gap-input.w-flex { flex: 1; min-width: 240px; padding: 7px 12px; }
     .gap-input.is-ok { border-color: #0f7644; background: rgba(15, 118, 68, 0.08); color: #0f7644; }
     .gap-input.is-err { border-color: #b42318; background: rgba(180, 35, 24, 0.08); color: #b42318; }
     .gap-verb { font-size: 12px; opacity: 0.72; font-weight: 600; }
-    .hint-btn {
-      font-size: 12px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(17, 105, 220, 0.12);
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .hint-btn { font-size: 12px; padding: 2px 7px; border-radius: 999px; background: rgba(17, 105, 220, 0.12); color: var(--accent); font-weight: 700; }
     .hint-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; }
     .hint-toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
     .hint-box {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(17, 105, 220, 0.09);
-      border: 1px solid rgba(17, 105, 220, 0.25);
-      font-size: 13px;
-      line-height: 1.5;
+      margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(17, 105, 220, 0.09); border: 1px solid rgba(17, 105, 220, 0.25); font-size: 13px; line-height: 1.5;
     }
     .actions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(18, 50, 82, 0.12); }
     .btn-sec {
-      padding: 12px 18px;
-      border-radius: 40px;
-      font-size: 14px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(18, 50, 82, 0.16);
-      color: var(--ink);
+      padding: 11px 17px; border-radius: 40px; font-size: 14px; font-weight: 600;
+      background: white; border: 1px solid rgba(18, 50, 82, 0.18); color: var(--ink);
     }
-    .btn-primary {
-      padding: 12px 22px;
-      border-radius: 40px;
-      font-size: 14px;
-      font-weight: 650;
-      background: var(--accent);
-      color: white;
+    .btn-warn {
+      padding: 11px 17px; border-radius: 40px; font-size: 14px; font-weight: 650;
+      background: rgba(255, 135, 91, 0.18); border: 1px solid rgba(255, 135, 91, 0.5); color: #9c3410;
     }
+    .btn-primary { padding: 11px 22px; border-radius: 40px; font-size: 14px; font-weight: 650; background: var(--accent); color: white; }
     .fb-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-    .fb-item {
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(18, 50, 82, 0.12);
-      font-size: 13px;
-      line-height: 1.5;
-    }
+    .fb-item { padding: 10px 14px; border-radius: 14px; background: white; border: 1px solid rgba(18, 50, 82, 0.12); font-size: 13px; line-height: 1.5; }
     .quiz-section-title { font-size: 13px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
     .quiz-item {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: white; border: 1px solid rgba(18, 50, 82, 0.09); border-radius: 16px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
     }
     .quiz-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; line-height: 1.9; }
     .quiz-result {
-      margin-top: 16px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 2px solid var(--accent);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      margin-top: 16px; padding: 18px 20px; border-radius: 20px; background: white;
+      border: 2px solid var(--accent); display: flex; flex-direction: column; gap: 10px;
     }
     .weak-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .weak-chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 135, 91, 0.16);
-      color: #a63712;
-      border: 1px solid rgba(255, 135, 91, 0.35);
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 135, 91, 0.16); color: #a63712; border: 1px solid rgba(255, 135, 91, 0.35);
     }
 
-    /* Reference responsive breakpoints from panorama-01/index.html */
+    /* Floating German Characters Bar (ä ö ü ß) */
+    .de-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(18, 50, 82, 0.92);
+      color: white;
+      box-shadow: 0 12px 30px rgba(18, 50, 82, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .de-bar span { font-size: 11px; font-weight: 700; opacity: 0.72; padding: 0 4px; letter-spacing: 0.5px; }
+    .de-key {
+      min-width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16); color: white;
+      font-size: 15px; font-weight: 700; display: grid; place-items: center; text-align: center; padding: 0 8px;
+    }
+    .de-key:hover { background: #1169dc; transform: translateY(-1px); box-shadow: none; }
+
     @media (max-width: 980px) {
       .tile { padding: 16px 12px; gap: 10px; }
       .tile::after { display: none; }
@@ -347,11 +342,13 @@
       .panel { padding: 18px 16px; border-radius: 22px; }
       .nav-pill { font-size: 12px; padding: 8px 12px; }
       .gap-input.w-flex { min-width: 100%; }
+      .trainer-choices { grid-template-columns: 1fr; }
+      .de-bar span { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Exact original SVG penguin symbol & gradients from panorama-01/index.html -->
+  <!-- Exact original SVG penguin symbol & gradients -->
   <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
     <linearGradient id="fur" x2=".8" y2="1"><stop stop-color="#5275a2"></stop><stop offset=".45" stop-color="#1b3559"></stop><stop offset="1" stop-color="#091938"></stop></linearGradient>
     <radialGradient id="snow" cx=".35" cy=".3" r=".75"><stop stop-color="white"></stop><stop offset=".7" stop-color="#f8fcff"></stop><stop offset="1" stop-color="#bdd7ee"></stop></radialGradient>
@@ -375,7 +372,7 @@
 
   <section id="v1">
     <main id="app-main">
-      <!-- Exact original alpine panorama SVG from panorama-01/index.html -->
+      <!-- Exact original alpine panorama SVG -->
       <svg class="view" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <circle cx="955" cy="205" r="106" fill="#fffae4" opacity=".88"></circle>
         <path fill="#93bfe4" d="M0 235L126 351 248 275 348 386 439 335 613 470 802 247 851 276 933 154 1018 284 1062 260 1210 412 1280 312V700H0Z"></path>
@@ -397,7 +394,7 @@
           <button class="nav-pill" onclick="openView('home')">← Start</button>
           <button class="nav-pill" data-subnav="cheatsheet" onclick="openView('cheatsheet')">Ściągawka</button>
           <button class="nav-pill" data-subnav="flashcards" onclick="openView('flashcards')">Fiszki</button>
-          <button class="nav-pill" data-subnav="cloze" onclick="openView('cloze')">Gramatyka</button>
+          <button class="nav-pill" data-subnav="cloze" onclick="openView('cloze')">Karta 25 &amp; Zadania</button>
           <button class="nav-pill" data-subnav="quiz" onclick="openView('quiz')">Kartkówka</button>
         </div>
       </nav>
@@ -407,7 +404,7 @@
         <div class="copy">
           <h1>Hallo, Natan!</h1>
           <p>Powtarzamy Konjunktiv I przed kartkówką?</p>
-          <button class="go" onclick="openView('flashcards')">Powtórz teraz</button>
+          <button class="go" onclick="openView('cloze')">Ćwicz Kartę 25</button>
         </div>
         <svg class="bird" viewBox="0 0 310 300" aria-hidden="true"><use href="#pip"></use></svg>
       </div>
@@ -423,7 +420,7 @@
           <span class="icon" style="--tone:#ac81ff">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-5-2-9 0zM12 6v14"></path></svg>
           </span>
-          <span>Gramatyka<em>Kartka 1 i Bęza (ćw. 222–225)</em></span>
+          <span>Karta 25 &amp; Zadania<em>Zad. 1–9 + Homeoffice + K1/K2</em></span>
         </button>
         <button class="tile" onclick="openView('quiz')">
           <span class="icon" style="--tone:#ff875b">
@@ -433,35 +430,35 @@
         </button>
       </div>
 
-      <!-- SUBVIEW 1: ŚCIĄGAWKA -->
+      <!-- SUBVIEW 1: ŚCIĄGAWKA (aligned with Karta 25 str. 90-91 & Konjuktiv I.ntb) -->
       <div class="subview-wrap hidden" id="view-cheatsheet">
         <div class="panel">
           <div class="panel-head">
             <div>
-              <small>Konjunktiv I · Indirekte Rede</small>
+              <small>Karta 25 · str. 90–91 + notatka Konjuktiv I</small>
               <h2>Ściągawka przed kartkówką</h2>
-              <p>Wszystkie zasady z Twojej notatki <em>Konjuktiv I</em>, <em>Repetytorium</em> S. Bęzy (str. 253–262) i kartki z lekcji.</p>
+              <p>Dokładnie to, co masz na karcie pracy <strong>25 Tryb przypuszczający Konjunktiv I</strong> oraz w notatce z lekcji.</p>
             </div>
-            <button class="btn-primary" onclick="openView('cloze')">Przejdź do zadań →</button>
+            <button class="btn-primary" onclick="openView('cloze')">Przejdź do zadań z Karty 25 →</button>
           </div>
 
           <div class="grid-2">
             <div class="subcard">
-              <h3>1. Po co jest Konjunktiv I?</h3>
+              <h3>1. Zastosowanie (Karta 25, str. 90)</h3>
               <ul>
-                <li>Służy do <strong>mowy zależnej (Indirekte Rede)</strong> — przekazywania cudzych słów bez dosłownego cytowania.</li>
-                <li>Nadaje wypowiedzi <strong>neutralny, profesjonalny dystans</strong> (prasa, wiadomości, raporty, teksty naukowe).</li>
-                <li>Czasowniki wprowadzające: <span class="code-inline">sagen, meinen, behaupten, berichten, erklären, fragen, glauben, melden</span>.</li>
-                <li>W Bęzie: K2 zamiast K1 (gdy K1 istnieje) wyraża dystans/wątpliwość („jakoby”): <em>die Ware sei teuer</em> vs <em>die Ware wäre teuer</em>.</li>
+                <li>Używany w <strong>mowie zależnej (Indirekte Rede)</strong> w oficjalnych relacjach (prasa, wiadomości, raporty).</li>
+                <li>W mowie potocznej — gdy mówiący nie jest pewien prawdziwości cytatu (inaczej <em>Indikativ</em>).</li>
+                <li>Czasowniki wprowadzające: <span class="code-inline">antworten, äußern, behaupten, berichten, denken, erklären, fragen, glauben, meinen, sagen</span>.</li>
+                <li>Szyk z <span class="code-inline">dass</span> (czasownik na końcu) lub bez <span class="code-inline">dass</span> (szyk prosty): <em>Der Minister sagte, er fordere radikale Reformen.</em></li>
               </ul>
             </div>
             <div class="subcard">
               <h3>2. Budowa: Konjunktiv I Präsens</h3>
-              <div class="formula">temat bezokolicznika + <strong>-e</strong> + końcówka</div>
+              <div class="formula">temat bezokolicznika + <strong>-e</strong> + końcówka osobowa</div>
               <ul>
-                <li><strong>1. os. l.poj. = 3. os. l.poj.</strong> (obie kończą się na <span class="code-inline">-e</span>: <em>ich mache, er mache</em>).</li>
-                <li><strong>Brak przegłosów i zmian samogłoski</strong>: <em>fahren → er fahre</em>, <em>geben → er gebe</em>, <em>nehmen → er nehme</em>, <em>wissen → er wisse</em>.</li>
-                <li>Czasowniki na <span class="code-inline">-ern</span>: <em>verändern → er verändere</em>, <em>dauern → es dauere</em>, <em>behindern → er behindere</em>.</li>
+                <li>Wszystkie końcówki zawierają samogłoskę <span class="code-inline">-e</span>; <strong>1. os. l.poj. = 3. os. l.poj.</strong></li>
+                <li><strong>Brak przegłosu i zmiany samogłoski</strong>: <em>fahren → er fahre</em>, <em>geben → es gebe</em>, <em>gelten → es gelte</em>, <em>können → er könne</em>.</li>
+                <li>Uwaga na <span class="code-inline">du / ihr</span> (częste w Karcie 25!): <em>du habest, du werdest, ihr seiet</em>!</li>
               </ul>
             </div>
           </div>
@@ -469,114 +466,68 @@
 
         <div class="panel">
           <div class="panel-head">
-            <div><h3>3. Odmiana kluczowych czasowników i zasada zastępowania (Ersatzregel)</h3></div>
-            <span class="badge-warn">* forma K1 = Indikativ → zamień na K2 / würde</span>
+            <div><h3>3. Tabela odmiany z Karty 25 (str. 91) i formy zastępcze</h3></div>
+            <span class="badge-warn">* gdy K1 = Präsens → K2 Präteritum lub Konditional I (würde + Inf.)</span>
           </div>
           <div class="table-wrap">
             <table class="flosse-tbl">
               <thead>
-                <tr><th>Osoba</th><th>sein (wyjątek!)</th><th>haben</th><th>können (modalne)</th><th>gehen</th><th>werden</th></tr>
+                <tr><th>Osoba</th><th>sein</th><th>haben</th><th>werden</th><th>gehen</th><th>können</th><th>sollen</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>ich</strong></td>
                   <td class="txt-ok">sei</td>
                   <td><span class="strike">habe</span> → <span class="txt-warn">hätte*</span></td>
-                  <td class="txt-ok">könne</td>
-                  <td><span class="strike">gehe</span> → <span class="txt-warn">ginge / würde gehen*</span></td>
                   <td><span class="strike">werde</span> → <span class="txt-warn">würde*</span></td>
+                  <td><span class="strike">gehe</span> → <span class="txt-warn">würde gehen*</span></td>
+                  <td class="txt-ok">könne</td>
+                  <td class="txt-ok">solle</td>
                 </tr>
                 <tr>
                   <td><strong>du</strong></td>
                   <td class="txt-ok">sei(e)st</td>
-                  <td>habest</td>
-                  <td>könnest</td>
-                  <td>gehest</td>
-                  <td>werdest</td>
+                  <td class="txt-ok">habest</td>
+                  <td class="txt-ok">werdest</td>
+                  <td class="txt-ok">gehest</td>
+                  <td class="txt-ok">könnest</td>
+                  <td class="txt-ok">sollest</td>
                 </tr>
                 <tr class="row-hl">
-                  <td><strong>er / sie / es</strong></td>
+                  <td><strong>er, sie, es</strong></td>
                   <td class="txt-ok">sei</td>
                   <td class="txt-ok">habe</td>
-                  <td class="txt-ok">könne</td>
-                  <td class="txt-ok">gehe</td>
                   <td class="txt-ok">werde</td>
+                  <td class="txt-ok">gehe</td>
+                  <td class="txt-ok">könne</td>
+                  <td class="txt-ok">solle</td>
                 </tr>
                 <tr>
                   <td><strong>wir</strong></td>
                   <td class="txt-ok">seien</td>
                   <td><span class="strike">haben</span> → <span class="txt-warn">hätten*</span></td>
-                  <td><span class="strike">können</span> → <span class="txt-warn">könnten*</span></td>
-                  <td><span class="strike">gehen</span> → <span class="txt-warn">gingen / würden gehen*</span></td>
                   <td><span class="strike">werden</span> → <span class="txt-warn">würden*</span></td>
+                  <td><span class="strike">gehen</span> → <span class="txt-warn">würden gehen*</span></td>
+                  <td><span class="strike">können</span> → <span class="txt-warn">könnten*</span></td>
+                  <td><span class="strike">sollen</span> → <span class="txt-warn">sollten*</span></td>
                 </tr>
                 <tr>
                   <td><strong>ihr</strong></td>
                   <td class="txt-ok">seiet</td>
-                  <td>habet</td>
-                  <td>könnet</td>
-                  <td>gehet</td>
-                  <td>werdet / <span class="txt-warn">würdet*</span></td>
+                  <td class="txt-ok">habet</td>
+                  <td><span class="strike">werdet</span> → <span class="txt-warn">würdet*</span></td>
+                  <td class="txt-ok">gehet</td>
+                  <td class="txt-ok">könnet</td>
+                  <td class="txt-ok">sollet</td>
                 </tr>
                 <tr>
-                  <td><strong>sie / Sie</strong></td>
+                  <td><strong>sie, Sie</strong></td>
                   <td class="txt-ok">seien</td>
                   <td><span class="strike">haben</span> → <span class="txt-warn">hätten*</span></td>
-                  <td><span class="strike">können</span> → <span class="txt-warn">könnten*</span></td>
-                  <td><span class="strike">gehen</span> → <span class="txt-warn">gingen / würden gehen*</span></td>
                   <td><span class="strike">werden</span> → <span class="txt-warn">würden*</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="grid-3" style="margin-top:16px">
-            <div class="subcard">
-              <div class="txt-ok" style="font-size:13px;margin-bottom:4px">Krok 1: Zawsze próbuj K1</div>
-              <div style="font-size:13px;opacity:0.85">W 3. os. l.poj. (<em>er/sie/es/man</em>) K1 działa niemal zawsze: <em>sei, habe, könne, arbeite, fahre</em>.</div>
-            </div>
-            <div class="subcard">
-              <div class="txt-warn" style="font-size:13px;margin-bottom:4px">Krok 2: K1 = Indikativ → K2</div>
-              <div style="font-size:13px;opacity:0.85">W 1. os. l.poj. i 1./3. os. l.mn. K1 często pokrywa się z Indikativ → użyj <strong>Konjunktiv II</strong> (<em>hätte, arbeiteten, müssten</em>).</div>
-            </div>
-            <div class="subcard">
-              <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px">Krok 3: Wyjątek sein &amp; würde</div>
-              <div style="font-size:13px;opacity:0.85">Dla regularnych w l.mn. wolno użyć <strong>würden + Infinitiv</strong>. Wyjątek: <strong>sein</strong> nigdy nie wymaga K2 (<em>sie seien</em>)!</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3 style="margin-bottom:12px">4. Czasy i strona bierna (Passiv) w mowie zależnej</h3>
-          <div class="table-wrap">
-            <table class="flosse-tbl">
-              <thead>
-                <tr><th>Czas w mowie niezależnej</th><th>Forma w mowie zależnej</th><th>Przykład z Bęzy / Kartki 1</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Präsens</strong></td>
-                  <td><strong>Konjunktiv I Präsens</strong></td>
-                  <td>„Ich gehe selten ins Theater.“ → dass er selten ins Theater <strong>gehe</strong>.</td>
-                </tr>
-                <tr>
-                  <td><strong>Präteritum / Perfekt / Plusquamperfekt</strong></td>
-                  <td><strong>Konjunktiv I Perfekt</strong><br><span style="font-size:12px;opacity:0.75">(habe/sei + Partizip II; w l.mn. hätten/seien)</span></td>
-                  <td>„Viele Menschen fanden den Tod.“ → dass viele Menschen den Tod <strong>gefunden hätten</strong>.<br>„Die Bevölkerung musste fliehen.“ → dass sie <strong>habe fliehen müssen</strong>.</td>
-                </tr>
-                <tr>
-                  <td><strong>Futur I</strong></td>
-                  <td><strong>werde / würden + Infinitiv</strong></td>
-                  <td>„Um wie viel Uhr werden wir kommen?“ → um wie viel Uhr sie <strong>kommen würden</strong>.</td>
-                </tr>
-                <tr>
-                  <td><strong>Passiv Präsens</strong></td>
-                  <td><strong>werde / würden + Partizip II</strong> (czynności)<br><strong>sei / seien + Partizip II</strong> (stanu)</td>
-                  <td>Das <strong>werde</strong> nicht <strong>geprüft</strong>. / Angaben <strong>würden</strong> nicht <strong>verlangt</strong>.<br>Die Art <strong>sei</strong> hierarchisch <strong>aufgebaut</strong>.</td>
-                </tr>
-                <tr>
-                  <td><strong>Passiv Präteritum / Perfekt</strong></td>
-                  <td><strong>sei / seien + Partizip II + worden</strong></td>
-                  <td>„Die Politik wurde kritisiert.“ → die Politik <strong>sei</strong> kritisiert <strong>worden</strong>.<br>„Drei Personen wurden verletzt.“ → drei Personen <strong>seien</strong> verletzt <strong>worden</strong>.</td>
+                  <td><span class="strike">gehen</span> → <span class="txt-warn">würden gehen*</span></td>
+                  <td><span class="strike">können</span> → <span class="txt-warn">könnten*</span></td>
+                  <td><span class="strike">sollen</span> → <span class="txt-warn">sollten*</span></td>
                 </tr>
               </tbody>
             </table>
@@ -586,21 +537,21 @@
         <div class="panel">
           <div class="grid-2">
             <div class="subcard">
-              <h3>5. Typy zdań (Bęza, rozdz. 25)</h3>
+              <h3>4. Konjunktiv I Perfekt i Futur (Karta 25, str. 91)</h3>
               <ul>
-                <li><strong>Oznajmujące z dass / bez dass:</strong><br><em>Er meint, er <strong>habe</strong> keine Möglichkeit.</em> (szyk prosty)<br><em>Er meint, <strong>dass</strong> er keine Möglichkeit <strong>habe</strong>.</em> (szyk końcowy)</li>
-                <li><strong>Pytanie Tak/Nie → ob:</strong><br><em>Er fragte, <strong>ob</strong> der Zug Verspätung <strong>habe</strong>.</em></li>
-                <li><strong>Pytanie W-Frage → słówko pytające:</strong><br><em>Er fragte, <strong>wo</strong> er umsteigen <strong>müsse</strong>.</em></li>
-                <li><strong>Rozkaz / prośba → sollen / mögen:</strong><br><em>„Schreib ab!“ → ich <strong>solle</strong> abschreiben.</em><br><em>„Geht nach Hause!“ → wir <strong>sollten</strong> nach Hause gehen.</em><br><em>„Besuchen Sie mich bitte!“ → ich <strong>möge</strong> ihn besuchen.</em></li>
+                <li><strong>Wszystkie czasy przeszłe</strong> (Präteritum, Perfekt, Plusquamperfekt) → <strong>Konjunktiv I Perfekt</strong> (<em>habe/sei + Partizip II</em>).</li>
+                <li>Gdy K1 Perfekt = Indikativ Perfekt → <strong>hätte / hätten + Partizip II</strong> (<em>ich hätte gefragt, wir hätten geantwortet, sie hätten versprochen</em>).</li>
+                <li><strong>Konjunktiv I Futur</strong>: <em>werde + Infinitiv</em>; formy zastępcze: <strong>ich würde, wir würden, ihr würdet, sie würden + Infinitiv</strong>!</li>
+                <li><strong>Passiv Perfekt</strong> (Zad. 5 i 7!): <em>sind entlassen worden → seien entlassen worden</em>; <em>sind abgesagt worden → seien abgesagt worden</em>.</li>
               </ul>
             </div>
             <div class="subcard">
-              <h3>6. Najczęstsze pułapki na kartkówce</h3>
+              <h3>5. Pytania, rozkazy i zaimki (Karta 25, str. 90)</h3>
               <ul>
-                <li><strong>Podwójny bezokolicznik (Bęza Ćw. 222!):</strong><br><em>dass die Bevölkerung <strong>habe</strong> fliehen müssen</em> (w zdaniu z <em>dass</em> czasownik <em>habe</em> stoi PRZED dwoma bezokolicznikami!).</li>
-                <li><strong>Czasowniki rozdzielnie złożone:</strong><br>Hauptsatz: <em>treibe … voran</em> | Nebensatz: <em>zusammenführe, einschränke, aufhöre</em>.</li>
-                <li><strong>3. os. l.mn.:</strong> <em>Forschende / Teile <strong>seien</strong></em> (K1 zostaje!), ale <em>Beteiligte <strong>arbeiteten</strong></em>, <em>Laubbäume <strong>würden</strong> geschädigt</em>, <em>Mitarbeiter <strong>müssten</strong></em> (K2!).</li>
-                <li><strong>Zaimki zwrotne w rozkazach (Bęza Ćw. 225!):</strong><br><em>„Sieh dir den Film an!“ → ich solle <strong>mir</strong> den Film ansehen.</em><br><em>„Hört euch den Vortrag an!“ → wir sollten <strong>uns</strong> den Vortrag anhören.</em></li>
+                <li><strong>Pytanie Tak/Nie → ob:</strong> <em>Leon fragt: „Darf ich in die Disco gehen?“ → ob er in die Disco gehen dürfe.</em></li>
+                <li><strong>Pytanie W-Frage:</strong> <em>„Warum haben Sie gestimmt?“ → warum er gegen das Projekt gestimmt habe.</em></li>
+                <li><strong>Tryb rozkazujący:</strong> <em>sollen</em> (rozkaz/wezwanie) lub <em>mögen</em> (uprzejma prośba): <em>„Komm an die Tafel!“ → er solle an die Tafel kommen.</em></li>
+                <li><strong>Zaimki:</strong> <em>Frau Hagel: „Mein Mann hat unsere Wohnung renoviert.“ → ihr Mann habe ihre Wohnung renoviert.</em></li>
               </ul>
             </div>
           </div>
@@ -618,20 +569,17 @@
             </div>
             <button class="btn-sec" id="fc-shuffle">Pomieszaj karty</button>
           </div>
-
           <div class="fc-filters" id="fc-filters">
             <button data-cat="all" class="nav-pill active">Wszystkie (24)</button>
             <button data-cat="forms" class="nav-pill">Odmiana &amp; Ersatzregel</button>
             <button data-cat="tenses" class="nav-pill">Czasy &amp; Passiv</button>
             <button data-cat="syntax" class="nav-pill">Pytania, rozkazy &amp; zaimki</button>
           </div>
-
           <div class="fc-stage">
             <div class="fc-meta">
               <span id="fc-counter">Karta 1 z 24</span>
               <span id="fc-cat-badge"></span>
             </div>
-
             <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Obróć fiszkę">
               <div class="fc-inner" id="fc-inner">
                 <div class="fc-face">
@@ -646,7 +594,6 @@
                 </div>
               </div>
             </div>
-
             <div class="fc-controls">
               <button class="btn-sec" id="fc-prev">← Poprzednia</button>
               <button class="btn-primary" id="fc-flip-btn">Obróć kartę</button>
@@ -656,14 +603,14 @@
         </div>
       </div>
 
-      <!-- SUBVIEW 3: GRAMATYKA (ALL DRIVE WORKSHEETS) -->
+      <!-- SUBVIEW 3: KARTA 25 (ZAD. 1-9) + KARTKA 1 + TRENER K1/K2 -->
       <div class="subview-wrap hidden" id="view-cloze">
         <div class="panel">
           <div class="panel-head">
             <div>
-              <small>Gramatyka · Materiały z Twojego Dysku Google</small>
-              <h2>Ćwiczenia z kartek i Repetytorium Bęzy</h2>
-              <p>Wybierz zestaw z lekcji — wszystkie zdania pochodzą bezpośrednio z Kartki 1 oraz z Bęzy (str. 259–261).</p>
+              <small>Karta pracy „25 Tryb przypuszczający Konjunktiv I” + Kartka 1</small>
+              <h2>Wszystkie zadania z Twoich kartek</h2>
+              <p>Odpowiedzi zapisują się automatycznie w przeglądarce. Kliknij dowolne pole, aby użyć paska <strong>ä ö ü ß</strong>.</p>
             </div>
             <label class="hint-toggle">
               <input type="checkbox" id="gram-hints-toggle" />
@@ -671,25 +618,44 @@
             </label>
           </div>
 
-          <!-- Sub-tabs for the 5 Drive worksheet sets -->
           <div class="subtabs" id="gram-subtabs">
-            <button data-gset="kartka1" class="nav-pill active">Kartka 1: Homeoffice (21 luk)</button>
-            <button data-gset="beza222" class="nav-pill">Bęza Ćw. 222 (10 zdań z lukami)</button>
-            <button data-gset="beza224" class="nav-pill">Bęza Ćw. 224 (12 zdań · Er meint)</button>
-            <button data-gset="beza225" class="nav-pill">Bęza Ćw. 225 (10 poleceń · Imperativ)</button>
-            <button data-gset="beza223" class="nav-pill">Bęza Ćw. 223 (Pytania &amp; Passiv)</button>
+            <div class="subtab-group-label">Karta 25 · Tryb przypuszczający Konjunktiv I (str. 92–93)</div>
+            <button data-gset="k25_1" class="nav-pill active">Zad. 1 (Na niezależną)</button>
+            <button data-gset="k25_2" class="nav-pill">Zad. 2 (Luki · 8)</button>
+            <button data-gset="k25_3" class="nav-pill">Zad. 3 (Rozsypanka · 7)</button>
+            <button data-gset="k25_4" class="nav-pill">Zad. 4 (K1 Präsens · 8)</button>
+            <button data-gset="k25_5" class="nav-pill">Zad. 5 (Mowa zależna · 8)</button>
+            <button data-gset="k25_6" class="nav-pill">Zad. 6 (Konditional I · 7)</button>
+            <button data-gset="k25_7" class="nav-pill">Zad. 7 (Mix · 8)</button>
+            <button data-gset="k25_8" class="nav-pill">Zad. 8 (K1 Futur · 8)</button>
+            <button data-gset="k25_9" class="nav-pill">Zad. 9 (Tekst Vera)</button>
+            <div class="subtab-group-label">Kartka 1 &amp; Szybki trening</div>
+            <button data-gset="kartka1" class="nav-pill">Kartka 1: Homeoffice (21 luk)</button>
+            <button data-gset="trainer" class="nav-pill">Szybki trener: K1 czy K2?</button>
           </div>
 
-          <!-- Set 1: Kartka 1 Homeoffice -->
-          <div class="gset-panel" id="gset-kartka1">
+          <!-- Dynamic containers for Karta 25 Zad 1..9 -->
+          <div class="gset-panel" id="gset-k25_1"></div>
+          <div class="gset-panel hidden" id="gset-k25_2"></div>
+          <div class="gset-panel hidden" id="gset-k25_3"></div>
+          <div class="gset-panel hidden" id="gset-k25_4"></div>
+          <div class="gset-panel hidden" id="gset-k25_5"></div>
+          <div class="gset-panel hidden" id="gset-k25_6"></div>
+          <div class="gset-panel hidden" id="gset-k25_7"></div>
+          <div class="gset-panel hidden" id="gset-k25_8"></div>
+          <div class="gset-panel hidden" id="gset-k25_9"></div>
+
+          <!-- Kartka 1: Homeoffice -->
+          <div class="gset-panel hidden" id="gset-kartka1">
             <div style="margin-bottom:12px">
-              <div class="quiz-section-title">Übung 3: Kreativität und Innovation im Homeoffice</div>
-              <p style="margin:0;font-size:13px">Wpisz czasowniki w Konjunktiv I lub Konjunktiv II (gdy K1 pokrywa się z Indikativ).</p>
+              <div class="quiz-section-title">Kartka 1 · Übung 3: Kreativität und Innovation im Homeoffice (21 luk)</div>
+              <p style="margin:0;font-size:13px">Wpisz czasowniki w Konjunktiv I lub Konjunktiv II (gdy K1 = Indikativ).</p>
             </div>
             <div id="cloze-text" class="cloze-body subcard"></div>
             <div id="cloze-hint-box" class="hint-box hidden"></div>
             <div class="actions-bar">
               <button class="btn-primary" id="cloze-check">Sprawdź odpowiedzi</button>
+              <button class="btn-warn hidden" id="cloze-retry">Powtórz tylko błędy</button>
               <button class="btn-sec" id="cloze-show">Pokaż rozwiązania</button>
               <button class="btn-sec" id="cloze-clear">Wyczyść</button>
               <span id="cloze-score-msg" style="margin-left:auto;font-weight:700;font-size:15px"></span>
@@ -697,76 +663,25 @@
             <div id="cloze-feedback" class="fb-list hidden"></div>
           </div>
 
-          <!-- Set 2: Bęza Ćw. 222 -->
-          <div class="gset-panel hidden" id="gset-beza222">
-            <div style="margin-bottom:12px">
-              <div class="quiz-section-title">Bęza, str. 259 · Ćwiczenie 222 (10 zdań, 18 luk)</div>
-              <p style="margin:0;font-size:13px">Uzupełnij zdania w mowie zależnej odpowiednią formą czasownika (uwaga na czasowniki posiłkowe <em>haben / sein</em>, Passiv i <em>möge / solle</em>).</p>
+          <!-- Rapid K1 vs K2 Trainer -->
+          <div class="gset-panel hidden" id="gset-trainer">
+            <div style="margin-bottom:10px">
+              <div class="quiz-section-title">Szybki trener „K1 czy K2?” (20 przykładów · klawisze 1 / 2 / Enter)</div>
+              <p style="margin:0;font-size:13px">Zdecyduj w sekundę, czy zostaje <strong>Konjunktiv I</strong>, czy trzeba zamienić na <strong>Konjunktiv II / würde</strong>.</p>
             </div>
-            <div id="b222-list" style="display:flex;flex-direction:column;gap:12px"></div>
-            <div class="actions-bar">
-              <button class="btn-primary" id="b222-check">Sprawdź Ćw. 222</button>
-              <button class="btn-sec" id="b222-show">Pokaż rozwiązania</button>
-              <button class="btn-sec" id="b222-clear">Wyczyść</button>
-              <span id="b222-score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
-            </div>
-          </div>
-
-          <!-- Set 3: Bęza Ćw. 224 -->
-          <div class="gset-panel hidden" id="gset-beza224">
-            <div style="margin-bottom:12px">
-              <div class="quiz-section-title">Bęza, str. 261 · Ćwiczenie 224 (12 zdań)</div>
-              <p style="margin:0;font-size:13px">Wyraź stwierdzenia w mowie zależnej według wzoru: <em>Ich habe kein Interesse daran. → Er meint, er habe kein Interesse daran.</em></p>
-            </div>
-            <div id="b224-list" style="display:flex;flex-direction:column;gap:12px"></div>
-            <div class="actions-bar">
-              <button class="btn-primary" id="b224-check">Sprawdź Ćw. 224</button>
-              <button class="btn-sec" id="b224-show">Pokaż rozwiązania</button>
-              <button class="btn-sec" id="b224-clear">Wyczyść</button>
-              <span id="b224-score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
-            </div>
-          </div>
-
-          <!-- Set 4: Bęza Ćw. 225 -->
-          <div class="gset-panel hidden" id="gset-beza225">
-            <div style="margin-bottom:12px">
-              <div class="quiz-section-title">Bęza, str. 261 · Ćwiczenie 225 (10 poleceń)</div>
-              <p style="margin:0;font-size:13px">Zastosuj w poleceniach mowę zależną według wzoru: <em>Gehen Sie zu diesem Vortrag! → Er sagte, ich solle zu diesem Vortrag gehen.</em></p>
-            </div>
-            <div id="b225-list" style="display:flex;flex-direction:column;gap:12px"></div>
-            <div class="actions-bar">
-              <button class="btn-primary" id="b225-check">Sprawdź Ćw. 225</button>
-              <button class="btn-sec" id="b225-show">Pokaż rozwiązania</button>
-              <button class="btn-sec" id="b225-clear">Wyczyść</button>
-              <span id="b225-score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
-            </div>
-          </div>
-
-          <!-- Set 5: Bęza Ćw. 223 -->
-          <div class="gset-panel hidden" id="gset-beza223">
-            <div style="margin-bottom:12px">
-              <div class="quiz-section-title">Bęza, str. 260–261 · Ćwiczenie 223 (Pytania, rozkazy i relacja prasowa)</div>
-              <p style="margin:0;font-size:13px">Przekształć kluczowe zdania z Ćw. 223 (Schaffner, Schutzmann, Vater zu Inge, Abendzeitung) na mowę zależną.</p>
-            </div>
-            <div id="b223-list" style="display:flex;flex-direction:column;gap:12px"></div>
-            <div class="actions-bar">
-              <button class="btn-primary" id="b223-check">Sprawdź Ćw. 223</button>
-              <button class="btn-sec" id="b223-show">Pokaż rozwiązania</button>
-              <button class="btn-sec" id="b223-clear">Wyczyść</button>
-              <span id="b223-score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
-            </div>
+            <div id="trainer-mount"></div>
           </div>
         </div>
       </div>
 
-      <!-- SUBVIEW 4: PRÓBNA KARTKÓWKA (2 ZESTAWY) -->
+      <!-- SUBVIEW 4: PRÓBNA KARTKÓWKA -->
       <div class="subview-wrap hidden" id="view-quiz">
         <div class="panel">
           <div class="panel-head">
             <div>
               <small>Próbna kartkówka · 20 punktów</small>
               <h2>Sprawdź się przed lekcją (ocena 1–6)</h2>
-              <p>Wybierz <strong>Zestaw A</strong> (nowe zdania + tekst) lub <strong>Zestaw B</strong> (zdania w stylu Twojej nauczycielki z Bęzy i prasy).</p>
+              <p><strong>Zestaw A</strong> to miks z Twojej Karty 25 (ulubione zdania z lekcji), a <strong>Zestaw B</strong> to zupełnie nowe zdania i tekst.</p>
             </div>
             <label class="hint-toggle">
               <input type="checkbox" id="quiz-hints-toggle" />
@@ -775,14 +690,15 @@
           </div>
 
           <div class="subtabs" id="quiz-set-tabs">
-            <button data-qset="A" class="nav-pill active">Zestaw A · Nowy test (20 pkt)</button>
-            <button data-qset="B" class="nav-pill">Zestaw B · Klasyki z Bęzy i prasy (20 pkt)</button>
+            <button data-qset="A" class="nav-pill active">Zestaw A · Z Karty 25 (20 pkt)</button>
+            <button data-qset="B" class="nav-pill">Zestaw B · Nowy test (20 pkt)</button>
           </div>
 
           <div id="quiz-body"></div>
 
           <div class="actions-bar">
             <button class="btn-primary" id="quiz-check">Sprawdź kartkówkę i wystaw ocenę</button>
+            <button class="btn-warn hidden" id="quiz-retry">Powtórz tylko błędy</button>
             <button class="btn-sec" id="quiz-reset">Rozwiąż od nowa</button>
           </div>
 
@@ -792,178 +708,311 @@
     </main>
   </section>
 
+  <!-- Floating German Character Bar -->
+  <div class="de-bar hidden" id="de-bar" role="toolbar" aria-label="Niemieckie znaki">
+    <span>DE</span>
+    <button type="button" class="de-key" data-ch="ä">ä</button>
+    <button type="button" class="de-key" data-ch="ö">ö</button>
+    <button type="button" class="de-key" data-ch="ü">ü</button>
+    <button type="button" class="de-key" data-ch="ß">ß</button>
+    <button type="button" class="de-key" data-ch="Ä">Ä</button>
+    <button type="button" class="de-key" data-ch="Ö">Ö</button>
+    <button type="button" class="de-key" data-ch="Ü">Ü</button>
+  </div>
+
   <script>
+    // ===================== STORAGE =====================
+    const STORE_KEY = 'flosse_k1_inputs_v2';
+    let savedInputs = {};
+    try { savedInputs = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { savedInputs = {}; }
+    function persistInput(key, val) {
+      if (!key) return;
+      if (val) savedInputs[key] = val; else delete savedInputs[key];
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(savedInputs)); } catch (e) {}
+    }
+    function clearKeysByPrefix(prefix) {
+      Object.keys(savedInputs).forEach(k => { if (k.startsWith(prefix)) delete savedInputs[k]; });
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(savedInputs)); } catch (e) {}
+    }
+
+    // ===================== GERMAN CHAR BAR =====================
+    let activeInput = null;
+    const deBar = document.getElementById('de-bar');
+    document.addEventListener('focusin', (e) => {
+      if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text') {
+        activeInput = e.target;
+        deBar.classList.remove('hidden');
+      }
+    });
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (!document.activeElement || document.activeElement.tagName !== 'INPUT' || document.activeElement.type !== 'text') {
+          deBar.classList.add('hidden');
+        }
+      }, 120);
+    });
+    deBar.addEventListener('mousedown', (e) => e.preventDefault());
+    deBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.de-key');
+      if (!btn || !activeInput) return;
+      const ch = btn.dataset.ch;
+      const start = activeInput.selectionStart ?? activeInput.value.length;
+      const end = activeInput.selectionEnd ?? activeInput.value.length;
+      activeInput.value = activeInput.value.slice(0, start) + ch + activeInput.value.slice(end);
+      activeInput.setSelectionRange(start + ch.length, start + ch.length);
+      activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+      activeInput.focus();
+    });
+
+    // Global autosave listener
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el && el.tagName === 'INPUT' && el.type === 'text' && el.dataset.saveKey) {
+        persistInput(el.dataset.saveKey, el.value);
+      }
+    });
+
+    // ===================== NORMALIZATION =====================
+    function norm(str) {
+      return (str || '')
+        .trim()
+        .replace(/[„”"»«‚’']/g, '')
+        .replace(/[.!?]+$/g, '')
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+    function matchesAny(val, list) {
+      const n = norm(val);
+      return list.some(a => norm(a) === n);
+    }
+
     // ===================== FLASHCARDS (24) =====================
     const FLASHCARDS = [
-      { id: 1, cat: 'forms', front: 'Jak tworzymy Konjunktiv I Präsens?', sub: 'Podaj wzór i zasadę dla 1. i 3. os. l.poj.', back: 'temat bezokolicznika + -e + końcówka', note: '1. os. l.poj. = 3. os. l.poj. (ich mache, er mache). Brak przegłosów i zmian samogłoski!' },
-      { id: 2, cat: 'forms', front: 'Odmień „sein” w Konjunktiv I (wszystkie osoby)', sub: 'Uwaga: czy sein wymaga zamiany na K2?', back: 'ich sei, du sei(e)st, er sei, wir seien, ihr seiet, sie seien', note: 'sein jest wyjątkowe — NIGDY nie pokrywa się z Indikativ, więc nie zamieniamy go na K2!' },
-      { id: 3, cat: 'forms', front: 'er + fahren / geben / nehmen / wissen (K1)', sub: 'Uważaj na czasowniki mocne i nieregularne!', back: 'er fahre / gebe / nehme / wisse', note: 'W K1 bierzemy zawsze temat bezokolicznika — bez przegłosu (ä) i bez zmiany samogłoski!' },
-      { id: 4, cat: 'forms', front: 'ich + haben (w mowie zależnej)', sub: 'Zastosuj Ersatzregel', back: 'ich hätte', note: 'K1 „ich habe” brzmi identycznie jak Indikativ „ich habe” → zastępujemy formą Konjunktiv II.' },
-      { id: 5, cat: 'forms', front: 'sie (l.mn.) + arbeiten / reagieren (w mowie zależnej)', sub: 'Kartka 1 i Bęza Ćw. 222', back: 'sie arbeiteten / reagierten (lub würden + Inf.)', note: 'K1 pokrywa się z Indikativ → zamieniamy na K2 (albo würden + Infinitiv).' },
-      { id: 6, cat: 'forms', front: 'sie (l.mn.) + sein (w mowie zależnej)', sub: 'Pułapka z Kartki 1 i Bęzy Ćw. 222!', back: 'sie seien', note: 'Indikativ to „sie sind”, a K1 to „sie seien” — różnią się, więc ZOSTAJE Konjunktiv I!' },
-      { id: 7, cat: 'forms', front: 'er + können / müssen / wollen / dürfen (K1)', sub: 'Czasowniki modalne w 3. os. l.poj.', back: 'er könne / müsse / wolle / dürfe', note: 'Wszystkie modalne w 3. os. l.poj. K1 tworzą się regularnie od bezokolicznika!' },
-      { id: 8, cat: 'forms', front: 'Einige Mitarbeiter + müssen (Bęza Ćw. 224)', sub: '3. os. l.mn. czasownika modalnego!', back: 'müssten', note: 'K1 „sie müssen” = Indikativ → zamieniamy na K2 „müssten” (analogicznie: könnten, dürften, wollten).' },
-      { id: 9, cat: 'forms', front: 'er + verändern / behindern / dauern (K1)', sub: 'Czasowniki zakończone na -ern', back: 'verändere / behindere / dauere', note: 'Temat + „-e” (Kartka 1: luki 1 i 15; Bęza Ćw. 222: zdanie 3).' },
-      { id: 10, cat: 'forms', front: 'Czasownik rozdzielnie złożony „vorantreiben” w K1', sub: 'Hauptsatz vs Nebensatz (Kartka 1)', back: 'Hauptsatz: treibe … voran | Nebensatz: … vorantreibe', note: 'W zdaniu głównym przedrostek idzie na koniec; w pobocznym (dass/weil/indem) zostaje złączony.' },
-      { id: 11, cat: 'tenses', front: 'Na jaki czas zamieniamy Präteritum, Perfekt i Plusquamperfekt?', sub: 'Z Twojej notatki Konjuktiv I.ntb', back: 'Wszystkie → Konjunktiv I Perfekt (habe/sei + Partizip II)', note: 'W mowie zależnej jest tylko JEDEN czas przeszły: Konjunktiv Perfekt!' },
-      { id: 12, cat: 'tenses', front: '„Ich war gestern krank.“ → Er sagte, …', sub: 'Präteritum od „sein”', back: '… er sei gestern krank gewesen.', note: 'Präteritum „war” przechodzi na Konjunktiv Perfekt: „sei … gewesen”.' },
-      { id: 13, cat: 'tenses', front: '„Viele Menschen fanden den Tod.“ → Man fürchtete, dass …', sub: 'Bęza Ćw. 222, zd. 6', back: '… viele Menschen den Tod gefunden hätten.', note: '3. os. l.mn.: K1 „haben” = Indikativ → czasownik posiłkowy przechodzi na K2 „hätten”!' },
-      { id: 14, cat: 'tenses', front: '„Die Bevölkerung musste fliehen.“ → Die Zeitung meldete, dass …', sub: 'Bęza Ćw. 222, zd. 9 (podwójny bezokolicznik!)', back: '… die Bevölkerung habe fliehen müssen.', note: 'W zdaniu z „dass” i podwójnym bezokolicznikiem „habe” stoi PRZED dwoma bezokolicznikami!' },
-      { id: 15, cat: 'tenses', front: '„Um wie viel Uhr werden wir ankommen?“ → Er fragte, …', sub: 'Bęza Ćw. 223 (Futur I w 3. os. l.mn.)', back: '… um wie viel Uhr sie ankommen würden.', note: 'W 3. os. l.poj. „werde”, ale w 3. os. l.mn. K1 „werden” = Indikativ → K2 „würden”!' },
-      { id: 16, cat: 'tenses', front: 'Strona bierna Präsens (Vorgangspassiv i Zustandspassiv) w K1', sub: 'Bęza Ćw. 224 + Kartka 1', back: 'werde/würden + Partizip II | sei/seien + Partizip II', note: 'Das werde geprüft. / Angaben würden verlangt. / Die Art sei aufgebaut.' },
-      { id: 17, cat: 'tenses', front: 'Strona bierna Präteritum/Perfekt w mowie zależnej!', sub: 'Bęza Ćw. 222 (zd. 7), Ćw. 223 (zd. 9), Ćw. 224 (zd. 12)', back: 'sei / seien + Partizip II + worden', note: '„Die Politik wurde kritisiert.“ → die Politik sei kritisiert worden.' },
-      { id: 18, cat: 'tenses', front: 'Różnica między K1 a K2 w zdaniu: „Sie sagte, die Ware sei / wäre zu teuer.“', sub: 'Bęza, str. 259', back: 'sei = neutralny przekaz | wäre = dystans / wątpliwość („jakoby”)', note: 'Gdy K1 jest jednoznaczne, użycie K2 sygnalizuje, że mówiący nie wierzy w przytaczane słowa.' },
-      { id: 19, cat: 'syntax', front: 'Szyk zdania z „dass” i bez „dass”', sub: 'Bęza, rozdz. 25', back: 'Z „dass”: czasownik na końcu | Bez „dass”: szyk prosty', note: 'Er meint, dass er krank sei. = Er meint, er sei krank.' },
-      { id: 20, cat: 'syntax', front: 'Jak przekazujemy pytania rozstrzygające (Tak/Nie)?', sub: 'Bęza Ćw. 223: „Hat der Zug Verspätung?“', back: 'Spójnik „ob” + szyk końcowy (czasownik w K1 na końcu)', note: 'Er fragte, ob der Zug Verspätung habe.' },
-      { id: 21, cat: 'syntax', front: 'Jak przekazujemy pytania ze słówkiem pytającym (W-Fragen)?', sub: 'Bęza Ćw. 223: „Wo muss ich umsteigen?“', back: 'Słówko pytające (wo, warum, wann…) + szyk końcowy', note: 'Der Reisende fragte, wo er umsteigen müsse.' },
-      { id: 22, cat: 'syntax', front: 'Tryb rozkazujący (Imperativ) w liczbie pojedynczej vs mnogiej', sub: 'Bęza Ćw. 225: „Komm!“ vs „Geht nach Hause!“', back: 'l.poj.: ich solle … | l.mn.: wir sollten …', note: 'W l.mn. K1 „wir sollen” = Indikativ → zamieniamy na K2 „wir sollten”!' },
-      { id: 23, cat: 'syntax', front: 'Uprzejma prośba (bitte / bat) w mowie zależnej', sub: 'Bęza Ćw. 222 (zd. 10) i Ćw. 225 (zd. 10)', back: 'mögen w Konjunktiv I: er bat mich, ich möge ihn besuchen', note: 'Dla rozkazów „sollen”, a dla uprzejmych próśb (bitte / bitten) bardzo często „mögen”!' },
-      { id: 24, cat: 'syntax', front: 'Zaimki zwrotne w poleceniach (Bęza Ćw. 225)', sub: '„Sieh dir den Film an!“ / „Hört euch den Vortrag an!“', back: 'ich solle mir … ansehen | wir sollten uns … anhören', note: 'Pamiętaj o zmianie zaimka zwrotnego: dir/sich → mir, euch → uns!' }
+      { id: 1, cat: 'forms', front: 'Jak tworzymy Konjunktiv I Präsens?', sub: 'Karta 25, str. 91', back: 'temat bezokolicznika + -e + końcówka', note: 'Wszystkie końcówki mają „-e”. 1. os. l.poj. = 3. os. l.poj. (ich mache, er mache).' },
+      { id: 2, cat: 'forms', front: 'Odmień „sein” w Konjunktiv I (wszystkie osoby)', sub: 'Karta 25, str. 91 (wyjątek!)', back: 'ich sei, du sei(e)st, er sei, wir seien, ihr seiet, sie seien', note: 'sein nigdy nie pokrywa się z Indikativ — w żadnej osobie nie zamieniamy go na K2!' },
+      { id: 3, cat: 'forms', front: 'du + haben / werden / können (K1)', sub: 'Częste w Karcie 25 (Zad. 2, 4, 8)!', back: 'du habest / du werdest / du könnest', note: 'W 2. os. l.poj. K1 końcówka to „-est”, więc różni się od Indikativ (hast, wirst, kannst)!' },
+      { id: 4, cat: 'forms', front: 'ihr + sein / werden (w mowie zależnej)', sub: 'Karta 25 Zad. 4, 5, 8!', back: 'ihr seiet (K1!) | ihr würdet (K2!)', note: 'ihr seid ≠ ihr seiet (zostaje K1!), ale ihr werdet = K1 werdet → zamiana na K2 würdet!' },
+      { id: 5, cat: 'forms', front: 'ich + haben / werden / gehen (w mowie zależnej)', sub: 'Tabela zastępcza, str. 91', back: 'ich hätte / ich würde / ich würde gehen', note: 'K1 (habe, werde, gehe) pokrywa się z Indikativ → zamiana na K2 lub Konditional I.' },
+      { id: 6, cat: 'forms', front: 'wir / sie (l.mn.) + können / sollen / haben', sub: 'Tabela zastępcza, str. 91', back: 'könnten / sollten / hätten', note: 'W 1. i 3. os. l.mn. K1 = Indikativ → zamieniamy na Konjunktiv II!' },
+      { id: 7, cat: 'forms', front: 'er + gelten / geben / fahren / nehmen (K1)', sub: 'Karta 25 Zad. 1, 3, 7', back: 'es gelte / es gebe / er fahre / er nehme', note: 'W K1 brak przegłosu i brak zmiany e → i (nie gilt, nie gibt!).' },
+      { id: 8, cat: 'forms', front: 'er + verändern / behindern (K1)', sub: 'Kartka 1 Homeoffice', back: 'er verändere / er behindere', note: 'Czasowniki na -ern: temat + „-e”.' },
+      { id: 9, cat: 'forms', front: 'Czasownik rozdzielnie złożony „vorantreiben” w K1', sub: 'Hauptsatz vs Nebensatz (Kartka 1)', back: 'Hauptsatz: treibe … voran | Nebensatz: … vorantreibe', note: 'W zdaniu głównym przedrostek idzie na koniec; w pobocznym (dass/weil/indem) zostaje razem.' },
+      { id: 10, cat: 'forms', front: 'sie (l.mn.) + sein vs sie (l.mn.) + arbeiten', sub: 'Pułapka #1 na kartkówkach!', back: 'sie seien (K1!) vs sie arbeiteten / würden arbeiten (K2!)', note: 'Indikativ „sind” ≠ „seien”, ale „arbeiten” = „arbeiten”!' },
+      { id: 11, cat: 'tenses', front: 'Na jaki czas zamieniamy Präteritum, Perfekt i Plusquamperfekt?', sub: 'Karta 25, str. 91', back: 'Wszystkie → Konjunktiv I Perfekt (habe/sei + Partizip II)', note: 'Er spielte / hat gespielt / hatte gespielt → Er habe gespielt.' },
+      { id: 12, cat: 'tenses', front: '„Wir haben das Formular nicht unterschrieben.“ →', sub: 'Karta 25 Zad. 1 & 5', back: '… wir hätten das Formular nicht unterschrieben.', note: 'Gdy K1 Perfekt pokrywa się z Indikativ Perfekt → hätte / hätten + Partizip II.' },
+      { id: 13, cat: 'tenses', front: '„Ein Flugzeug ist abgestürzt.“ → Im Internet steht, …', sub: 'Karta 25 Zad. 5, zd. 5', back: '… ein Flugzeug sei abgestürzt.', note: 'abstürzen łączy się z sein → Konjunktiv I Perfekt: sei abgestürzt.' },
+      { id: 14, cat: 'tenses', front: '„Die Festspiele sind abgesagt worden.“ (dass)', sub: 'Karta 25 Zad. 7, zd. 2 (Passiv Perfekt!)', back: '… dass die Festspiele abgesagt worden seien.', note: 'Passiv Perfekt w 3. os. l.mn.: Partizip II + worden + seien.' },
+      { id: 15, cat: 'tenses', front: 'Konjunktiv I Futur — wszystkie osoby od „auswandern”', sub: 'Karta 25, str. 91 + Zad. 8', back: 'ich würde, du werdest, er werde, wir würden, ihr würdet, sie würden + auswandern', note: 'Tylko du (werdest) i er/sie/es (werde) mają czyste K1; reszta przechodzi na würde/würden/würdet!' },
+      { id: 16, cat: 'tenses', front: 'Konditional I w mowie zależnej (Karta 25, Zad. 6)', sub: '„Viele Völker leiden unter Wassermangel.“', back: '… viele Völker würden unter Wassermangel leiden.', note: 'Konditional I = würde / würdest / würde / würden / würdet / würden + Infinitiv.' },
+      { id: 17, cat: 'tenses', front: 'Strona bierna stanu (Zustandspassiv) w K1', sub: 'Kartka 1 (luka 14) & Karta 25 Zad. 2', back: 'Die Art sei aufgebaut. / Die Geschäfte seien geöffnet.', note: 'Zustandspassiv w K1 to po prostu sei / seien + Partizip II.' },
+      { id: 18, cat: 'tenses', front: '„Ich fuhr in mein Heimatdorf und kaufte ein Grundstück.“', sub: 'Karta 25 Zad. 9 (tekst Vera)', back: 'Er sei in sein Heimatdorf gefahren und habe ein Grundstück gekauft.', note: 'Präteritum przechodzi na Konjunktiv Perfekt (fahren → sei gefahren, kaufen → habe gekauft).' },
+      { id: 19, cat: 'syntax', front: 'Szyk zdania z „dass” i bez „dass”', sub: 'Karta 25, str. 90', back: 'Z „dass”: czasownik na końcu | Bez „dass”: szyk prosty', note: 'Der Minister sagte, dass er Reformen fordere. = Der Minister sagte, er fordere Reformen.' },
+      { id: 20, cat: 'syntax', front: 'Pytanie Tak/Nie: „Bist du Pole?“ → Warum hast du gefragt, …', sub: 'Karta 25 Zad. 4, zd. 5', back: '… ob ich Pole sei?', note: 'Pytania rozstrzygające wprowadzamy spójnikiem „ob” + szyk końcowy!' },
+      { id: 21, cat: 'syntax', front: 'Pytanie ze słówkiem: „Warum haben Sie gegen das Projekt gestimmt?“', sub: 'Karta 25, str. 90', back: '… warum er gegen das Projekt gestimmt habe.', note: 'Słówko pytające + szyk końcowy (czasownik odmieniony na samym końcu).' },
+      { id: 22, cat: 'syntax', front: 'Tryb rozkazujący: „Komm an die Tafel!“', sub: 'Karta 25, str. 90', back: 'Der Lehrer sagte zu Oliver, er solle an die Tafel kommen.', note: 'Rozkaz/wezwanie → sollen (K1), uprzejma prośba → mögen (K1).' },
+      { id: 23, cat: 'syntax', front: 'Zamiana zaimków: „Mein Mann hat unsere Wohnung renoviert.“', sub: 'Karta 25, str. 90', back: 'Frau Hagel sagte, ihr Mann habe ihre Wohnung renoviert.', note: 'mein → ihr, unser → ihr.' },
+      { id: 24, cat: 'syntax', front: 'Zamiana zaimków w Zad. 5: „Ihr habt mich enttäuscht.“', sub: 'Warum hast du uns geschrieben, …', back: '… wir hätten dich enttäuscht?', note: 'ihr → wir (bo „uns”), mich → dich (bo „du”), haben → hätten!' }
     ];
 
-    // ===================== SET 1: KARTKA 1 (21 GAPS) =====================
+    // ===================== KARTA 25 — ALL 9 EXERCISES =====================
+    const K25_1 = [
+      { id: 'k25_1_1', prompt: 'Ihr habt behauptet, ihr seiet volljährig.', prefix: 'Ihr habt behauptet: ', ans: ['Wir sind volljährig'], disp: '„Wir sind volljährig.“', hint: 'ihr seiet → Wir sind (mowa niezależna w Indikativ!).' },
+      { id: 'k25_1_2', prompt: 'Marina erzählte, sie sei vom Pferd gefallen.', prefix: 'Marina erzählte: ', ans: ['Ich bin vom Pferd gefallen'], disp: '„Ich bin vom Pferd gefallen.“', hint: 'sie sei gefallen → Ich bin … gefallen.' },
+      { id: 'k25_1_3', prompt: 'Du sagtest doch, ich könne deinen Laptop benutzen.', prefix: 'Du sagtest doch: ', ans: ['Du kannst meinen Laptop benutzen'], disp: '„Du kannst meinen Laptop benutzen.“', hint: 'ich könne deinen → Du kannst meinen.' },
+      { id: 'k25_1_4', prompt: 'Die Leiterin berichtet, die Feuerwehr habe das Hochwasser unter Kontrolle.', prefix: 'Die Leiterin berichtet: ', ans: ['Die Feuerwehr hat das Hochwasser unter Kontrolle'], disp: '„Die Feuerwehr hat das Hochwasser unter Kontrolle.“', hint: 'habe → hat.' },
+      { id: 'k25_1_5', prompt: 'Der Kunde hat gefragt, ob er einen Rabatt bekomme.', prefix: 'Der Kunde hat gefragt: ', ans: ['Bekomme ich einen Rabatt'], disp: '„Bekomme ich einen Rabatt?“', hint: 'Pytanie z „ob” wraca do pytania Tak/Nie z czasownikiem na 1. miejscu!' },
+      { id: 'k25_1_6', prompt: 'In der E-Mail vom Finanzamt steht, wir hätten das Formular nicht unterschrieben.', prefix: 'In der E-Mail vom Finanzamt steht: ', ans: ['Sie haben das Formular nicht unterschrieben', 'Ihr habt das Formular nicht unterschrieben'], disp: '„Sie haben das Formular nicht unterschrieben.“', hint: 'Urząd (Finanzamt) zwraca się formą „Sie”: Sie haben …' },
+      { id: 'k25_1_7', prompt: 'Sie haben doch gesagt, dass Sie dieses Jahr keinen Urlaub nehmen würden / nähmen.', prefix: 'Sie haben doch gesagt: ', ans: ['Ich nehme dieses Jahr keinen Urlaub'], disp: '„Ich nehme dieses Jahr keinen Urlaub.“', hint: 'Sie → Ich, nehmen würden → nehme.' },
+      { id: 'k25_1_8', prompt: 'Die Richter erklärten, dass das Gesetz nicht im Ausland gelte.', prefix: 'Die Richter erklärten: ', ans: ['Das Gesetz gilt nicht im Ausland'], disp: '„Das Gesetz gilt nicht im Ausland.“', hint: 'gelte (K1) → gilt (Indikativ od gelten!).' }
+    ];
+
+    const K25_2 = [
+      { id: 'k25_2_1', before: 'Im Brief steht, unsere Heizung ', after: ' demnächst repariert werden.', ans: ['müsse'], hint: 'Podmiot: unsere Heizung (3. os. l.poj.) + repariert werden → müsse.' },
+      { id: 'k25_2_2', before: 'Das Fernsehen berichtet, dass die Arbeitslosigkeit gestiegen ', after: '.', ans: ['sei'], hint: 'steigen łączy się z sein (l.poj.) → sei.' },
+      { id: 'k25_2_3', before: 'Der Abgeordnete erklärte, er ', after: ' den Unfall verursacht.', ans: ['habe'], hint: 'verursachen łączy się z haben (er) → habe.' },
+      { id: 'k25_2_4', before: 'Der Arzt hat mir versichert, du ', after: ' über die Ergebnisse der Untersuchung informiert.', ans: ['werdest'], hint: 'Passiv Präsens dla „du” → werdest.' },
+      { id: 'k25_2_5', before: 'Die Beckers schreiben, sie ', after: ' uns im September besuchen.', ans: ['könnten'], hint: '3. os. l.mn. (Die Beckers) → K2 könnten.' },
+      { id: 'k25_2_6', before: 'Dein Vater sagt, deiner Oma ', after: ' es wieder gut.', ans: ['gehe'], hint: 'es geht gut → es gehe gut.' },
+      { id: 'k25_2_7', before: 'Ich habe gelesen, dass die Geschäfte am kommenden Sonntag geöffnet ', after: '.', ans: ['seien'], hint: 'die Geschäfte (l.mn.) + geöffnet → seien.' },
+      { id: 'k25_2_8', before: 'Hatten Sie nicht gesagt, Sie ', after: ' mich nächste Woche vertreten?', ans: ['würden'], hint: 'Sie + Infinitiv (vertreten) → würden.' }
+    ];
+
+    const K25_3 = [
+      { id: 'k25_3_1', prompt: 'für eine zweite Amtszeit – erklärte – er – <strong>der Bundespräsident</strong> – werde – nicht – kandidieren', ans: ['Der Bundespräsident erklärte, er werde nicht für eine zweite Amtszeit kandidieren', 'Der Bundespräsident erklärte, er werde für eine zweite Amtszeit nicht kandidieren'], disp: 'Der Bundespräsident erklärte, er werde nicht für eine zweite Amtszeit kandidieren.', hint: 'Rozpocznij od „Der Bundespräsident erklärte, er werde …”.' },
+      { id: 'k25_3_2', prompt: 'erzählt – mir – du – <strong>hast</strong> – sei – Hund – dein – gestorben – ?', ans: ['Hast du mir erzählt, dein Hund sei gestorben'], disp: 'Hast du mir erzählt, dein Hund sei gestorben?', hint: 'Pytanie: Hast du mir erzählt, dein Hund sei gestorben?' },
+      { id: 'k25_3_3', prompt: 'Artikel – steht – <strong>Im</strong> – Italien – das beliebteste Urlaubsziel – sei – dass – gewesen – in diesem Sommer', ans: ['Im Artikel steht, dass Italien in diesem Sommer das beliebteste Urlaubsziel gewesen sei', 'Im Artikel steht, dass Italien das beliebteste Urlaubsziel in diesem Sommer gewesen sei'], disp: 'Im Artikel steht, dass Italien in diesem Sommer das beliebteste Urlaubsziel gewesen sei.', hint: 'Im Artikel steht, dass … gewesen sei (czasownik na końcu!).' },
+      { id: 'k25_3_4', prompt: '<strong>die Meteorologin</strong> – warm – es – dass – sagte – werde', ans: ['Die Meteorologin sagte, dass es warm werde'], disp: 'Die Meteorologin sagte, dass es warm werde.', hint: 'Die Meteorologin sagte, dass es warm werde.' },
+      { id: 'k25_3_5', prompt: 'versicherte – uns – <strong>der Lehrer</strong> – wir – die Prüfung – hätten – bestanden – dass', ans: ['Der Lehrer versicherte uns, dass wir die Prüfung bestanden hätten'], disp: 'Der Lehrer versicherte uns, dass wir die Prüfung bestanden hätten.', hint: 'Der Lehrer versicherte uns, dass wir … bestanden hätten.' },
+      { id: 'k25_3_6', prompt: '<strong>der Sportler</strong> – könne – den Weltrekord – er – brechen – behauptet', ans: ['Der Sportler behauptet, er könne den Weltrekord brechen'], disp: 'Der Sportler behauptet, er könne den Weltrekord brechen.', hint: 'Bez dass — szyk prosty: Der Sportler behauptet, er könne …' },
+      { id: 'k25_3_7', prompt: 'berichtet – <strong>die Presse</strong> – eine Grippewelle – es – gebe – in Deutschland', ans: ['Die Presse berichtet, es gebe eine Grippewelle in Deutschland', 'Die Presse berichtet, es gebe in Deutschland eine Grippewelle'], disp: 'Die Presse berichtet, es gebe eine Grippewelle in Deutschland.', hint: 'Die Presse berichtet, es gebe …' }
+    ];
+
+    const K25_4 = [
+      { id: 'k25_4_1', prompt: 'Hat sie nicht gesagt: „Ich werde sicher nicht Veterinärmedizin studieren“? (dass)', prefix: 'Hat sie nicht gesagt, ', suffix: '?', ans: ['dass sie sicher nicht Veterinärmedizin studieren werde'], disp: 'dass sie sicher nicht Veterinärmedizin studieren werde', hint: 'ich → sie; „werde” idzie na sam koniec zdania z dass.' },
+      { id: 'k25_4_2', prompt: 'Im Wetterbericht steht: „Es soll ab Montag kühler werden.“ (dass)', prefix: 'Im Wetterbericht steht, ', suffix: '.', ans: ['dass es ab Montag kühler werden solle'], disp: 'dass es ab Montag kühler werden solle', hint: 'soll → solle (na końcu!).' },
+      { id: 'k25_4_3', prompt: 'Der Autor hat erklärt: „Ich will kein Buch mehr schreiben.“ (dass)', prefix: 'Der Autor hat erklärt, ', suffix: '.', ans: ['dass er kein Buch mehr schreiben wolle'], disp: 'dass er kein Buch mehr schreiben wolle', hint: 'will → wolle (na końcu!).' },
+      { id: 'k25_4_4', prompt: 'Ihr habt selbst gemeint: „Wir sind mit dem Umzug einverstanden.“ (dass)', prefix: 'Ihr habt selbst gemeint, ', suffix: '.', ans: ['dass ihr mit dem Umzug einverstanden seiet'], disp: 'dass ihr mit dem Umzug einverstanden seiet', hint: 'Wir → ihr (bo „Ihr habt gemeint”); sein w 2. os. l.mn. → seiet!' },
+      { id: 'k25_4_5', prompt: 'Warum hast du mich gefragt: „Bist du Pole“? (ob)', prefix: 'Warum hast du mich gefragt, ', suffix: '?', ans: ['ob ich Pole sei'], disp: 'ob ich Pole sei', hint: 'du → ich (bo „mich”); sein w 1. os. l.poj. → sei!' },
+      { id: 'k25_4_6', prompt: 'Du hast mir versichert: „Ich habe genug Geld dabei.“ (dass)', prefix: 'Du hast mir versichert, ', suffix: '.', ans: ['dass du genug Geld dabei habest'], disp: 'dass du genug Geld dabei habest', hint: 'ich → du; haben w 2. os. l.poj. K1 → habest!' },
+      { id: 'k25_4_7', prompt: 'Im Internet steht: „Alle Produkte sind online bestellbar.“ (dass)', prefix: 'Im Internet steht, ', suffix: '.', ans: ['dass alle Produkte online bestellbar seien'], disp: 'dass alle Produkte online bestellbar seien', hint: 'sind (l.mn.) → seien!' },
+      { id: 'k25_4_8', prompt: 'Wer hat mir denn erzählt: „Ich kenne Lady Gaga persönlich“? (dass)', prefix: 'Wer hat mir denn erzählt, ', suffix: '?', ans: ['dass er Lady Gaga persönlich kenne', 'dass sie Lady Gaga persönlich kenne'], disp: 'dass er Lady Gaga persönlich kenne', hint: 'ich → er; kennen → kenne.' }
+    ];
+
+    const K25_5 = [
+      { id: 'k25_5_1', prompt: 'Der Chef teilte mir mit: „Sie haben 39 Überstunden.“', prefix: 'Der Chef teilte mir mit, ', suffix: '.', ans: ['ich hätte 39 Überstunden', 'dass ich 39 Überstunden hätte'], disp: 'ich hätte 39 Überstunden (lub: dass ich 39 Überstunden hätte)', hint: 'Sie → ich (bo „mir”); K1 „ich habe” = Indikativ → K2 „hätte”!' },
+      { id: 'k25_5_2', prompt: 'Im Artikel steht: „7 Millionen Deutsche können nicht richtig lesen und schreiben.“', prefix: 'Im Artikel steht, ', suffix: '.', ans: ['7 Millionen Deutsche könnten nicht richtig lesen und schreiben', 'dass 7 Millionen Deutsche nicht richtig lesen und schreiben könnten'], disp: '7 Millionen Deutsche könnten nicht richtig lesen und schreiben', hint: '3. os. l.mn. od können → K2 „könnten”!' },
+      { id: 'k25_5_3', prompt: 'Warum hast du uns geschrieben: „Ihr habt mich enttäuscht“?', prefix: 'Warum hast du uns geschrieben, ', suffix: '?', ans: ['wir hätten dich enttäuscht', 'dass wir dich enttäuscht hätten'], disp: 'wir hätten dich enttäuscht (lub z dass)', hint: 'Ihr → wir, mich → dich, haben → K2 „hätten”!' },
+      { id: 'k25_5_4', prompt: 'Das Radio berichtet: „Die Niederlande haben die EM gewonnen.“', prefix: 'Das Radio berichtet, ', suffix: '.', ans: ['die Niederlande hätten die EM gewonnen', 'dass die Niederlande die EM gewonnen hätten'], disp: 'die Niederlande hätten die EM gewonnen', hint: 'die Niederlande (l.mn.) + haben → K2 „hätten”!' },
+      { id: 'k25_5_5', prompt: 'Im Internet steht: „Ein Flugzeug ist über dem Mittelmeer abgestürzt.“', prefix: 'Im Internet steht, ', suffix: '.', ans: ['ein Flugzeug sei über dem Mittelmeer abgestürzt', 'dass ein Flugzeug über dem Mittelmeer abgestürzt sei'], disp: 'ein Flugzeug sei über dem Mittelmeer abgestürzt', hint: 'ist abgestürzt → sei abgestürzt.' },
+      { id: 'k25_5_6', prompt: 'Das Fernsehen berichtet: „Alle Mitarbeiter der Fabrik sind entlassen worden.“', prefix: 'Das Fernsehen berichtet, ', suffix: '.', ans: ['alle Mitarbeiter der Fabrik seien entlassen worden', 'dass alle Mitarbeiter der Fabrik entlassen worden seien'], disp: 'alle Mitarbeiter der Fabrik seien entlassen worden', hint: 'Passiv Perfekt (l.mn.): sind → seien (K1 zostaje!).' },
+      { id: 'k25_5_7', prompt: 'Milan sagte mir: „Ich habe deine Nachricht nicht bekommen.“', prefix: 'Milan sagte mir, ', suffix: '.', ans: ['er habe meine Nachricht nicht bekommen', 'dass er meine Nachricht nicht bekommen habe'], disp: 'er habe meine Nachricht nicht bekommen', hint: 'ich → er, deine → meine, habe (3. os. l.poj. K1!).' },
+      { id: 'k25_5_8', prompt: 'Eure Mutter hat mir geschrieben: „Sie sind gut in Belfast angekommen.“', prefix: 'Eure Mutter hat mir geschrieben, ', suffix: '.', ans: ['ihr seiet gut in Belfast angekommen', 'dass ihr gut in Belfast angekommen seiet', 'sie seien gut in Belfast angekommen', 'dass sie gut in Belfast angekommen seien'], disp: 'ihr seiet gut in Belfast angekommen (lub: sie seien …)', hint: 'Eure Mutter mówi o Was (ihr → seiet) lub o nich (sie → seien).' }
+    ];
+
+    const K25_6 = [
+      { id: 'k25_6_1', prompt: 'Hast du nicht erzählt: „Ich arbeite in einer Buchhandlung“?', prefix: 'Hast du nicht erzählt, ', suffix: '?', ans: ['du würdest in einer Buchhandlung arbeiten', 'dass du in einer Buchhandlung arbeiten würdest'], disp: 'du würdest in einer Buchhandlung arbeiten', hint: 'Konditional I: du würdest … arbeiten.' },
+      { id: 'k25_6_2', prompt: 'Die Hausverwaltung hat uns versichert: „Sie bekommen die Wohnung“.', prefix: 'Die Hausverwaltung hat uns versichert, ', suffix: '.', ans: ['wir würden die Wohnung bekommen', 'dass wir die Wohnung bekommen würden'], disp: 'wir würden die Wohnung bekommen', hint: 'Sie → wir (bo „uns”); wir würden … bekommen.' },
+      { id: 'k25_6_3', prompt: 'Im Jahresbericht steht: „Viele Völker leiden unter Wassermangel“.', prefix: 'Im Jahresbericht steht, ', suffix: '.', ans: ['viele Völker würden unter Wassermangel leiden', 'dass viele Völker unter Wassermangel leiden würden'], disp: 'viele Völker würden unter Wassermangel leiden', hint: '3. os. l.mn.: würden … leiden.' },
+      { id: 'k25_6_4', prompt: 'Der Meteorologe sagt: „Es ziehen heute heftige Gewitter auf.“', prefix: 'Der Meteorologe sagt, ', suffix: '.', ans: ['es würden heute heftige Gewitter aufziehen', 'dass heute heftige Gewitter aufziehen würden', 'dass es heute heftige Gewitter aufziehen würden'], disp: 'es würden heute heftige Gewitter aufziehen', hint: 'aufziehen (rozdzielnie złożony wraca do bezokolicznika!): würden … aufziehen.' },
+      { id: 'k25_6_5', prompt: 'Er sagte mir wie nebenbei: „Du respektierst mich nicht.“', prefix: 'Er sagte mir wie nebenbei, ', suffix: '.', ans: ['ich würde ihn nicht respektieren', 'dass ich ihn nicht respektieren würde'], disp: 'ich würde ihn nicht respektieren', hint: 'du → ich, mich → ihn; ich würde … respektieren.' },
+      { id: 'k25_6_6', prompt: 'Fachleute meinen: „Viele Gemüsesorten geraten zunehmend in Vergessenheit.“', prefix: 'Fachleute meinen, ', suffix: '.', ans: ['viele Gemüsesorten würden zunehmend in Vergessenheit geraten', 'dass viele Gemüsesorten zunehmend in Vergessenheit geraten würden'], disp: 'viele Gemüsesorten würden zunehmend in Vergessenheit geraten', hint: 'würden … geraten.' },
+      { id: 'k25_6_7', prompt: 'Der Arzt hat mir gesagt: „Sie bewegen sich zu wenig.“', prefix: 'Der Arzt hat mir gesagt, ', suffix: '.', ans: ['ich würde mich zu wenig bewegen', 'dass ich mich zu wenig bewegen würde'], disp: 'ich würde mich zu wenig bewegen', hint: 'Sie → ich, sich → mich; ich würde mich … bewegen.' }
+    ];
+
+    const K25_7 = [
+      { id: 'k25_7_1', prompt: 'Der Polizeichef versichert: „Ich habe jetzt eindeutige Beweise.“', prefix: 'Der Polizeichef versichert, ', suffix: '.', ans: ['er habe jetzt eindeutige Beweise', 'dass er jetzt eindeutige Beweise habe'], disp: 'er habe jetzt eindeutige Beweise', hint: '3. os. l.poj. → er habe.' },
+      { id: 'k25_7_2', prompt: 'In der SMS steht: „Die Festspiele sind abgesagt worden.“ (dass)', prefix: 'In der SMS steht, ', suffix: '.', ans: ['dass die Festspiele abgesagt worden seien'], disp: 'dass die Festspiele abgesagt worden seien', hint: 'Passiv Perfekt w l.mn. z dass → abgesagt worden seien.' },
+      { id: 'k25_7_3', prompt: 'Ich habe gehört: „Die Piloten streiken.“ (dass)', prefix: 'Ich habe gehört, ', suffix: '.', ans: ['dass die Piloten streiken würden', 'dass die Piloten streikten'], disp: 'dass die Piloten streiken würden (lub: streikten)', hint: '3. os. l.mn.: K1 „streiken” = Indikativ → streiken würden / streikten.' },
+      { id: 'k25_7_4', prompt: 'Die Firma behauptet uns gegenüber: „Sie haben den Kaufvertrag abgeschlossen.“', prefix: 'Die Firma behauptet uns gegenüber, ', suffix: '.', ans: ['wir hätten den Kaufvertrag abgeschlossen', 'dass wir den Kaufvertrag abgeschlossen hätten'], disp: 'wir hätten den Kaufvertrag abgeschlossen', hint: 'Sie → wir (bo „uns”); K2 „hätten”!' },
+      { id: 'k25_7_5', prompt: 'Der Premierminister erklärte: „Es gibt keinen Grund zur Panik.“', prefix: 'Der Premierminister erklärte, ', suffix: '.', ans: ['es gebe keinen Grund zur Panik', 'dass es keinen Grund zur Panik gebe'], disp: 'es gebe keinen Grund zur Panik', hint: 'gibt → gebe (K1 od geben, bez zmiany e→i!).' },
+      { id: 'k25_7_6', prompt: 'Die Flughafenangestellte hat mir mitgeteilt: „Die Maschine ist bereits gestartet.“', prefix: 'Die Flughafenangestellte hat mir mitgeteilt, ', suffix: '.', ans: ['die Maschine sei bereits gestartet', 'dass die Maschine bereits gestartet sei'], disp: 'die Maschine sei bereits gestartet', hint: 'ist gestartet → sei gestartet.' },
+      { id: 'k25_7_7', prompt: 'In den Nachrichten wird berichtet: „In Berlin finden heute vier Demonstrationen statt.“', prefix: 'In den Nachrichten wird berichtet, ', suffix: '.', ans: ['in Berlin würden heute vier Demonstrationen stattfinden', 'in Berlin fänden heute vier Demonstrationen statt', 'dass in Berlin heute vier Demonstrationen stattfinden würden', 'dass in Berlin heute vier Demonstrationen stattfänden'], disp: 'in Berlin würden heute vier Demonstrationen stattfinden (lub: fänden … statt)', hint: '3. os. l.mn. „finden” = Indikativ → würden … stattfinden lub fänden … statt.' },
+      { id: 'k25_7_8', prompt: 'Sag mir nicht ständig: „Du kannst das nicht verstehen“!', prefix: 'Sag mir nicht ständig, ', suffix: '!', ans: ['ich könne das nicht verstehen', 'dass ich das nicht verstehen könne'], disp: 'ich könne das nicht verstehen', hint: 'du → ich; können w 1. os. l.poj. K1 → ich könne!' }
+    ];
+
+    const K25_8 = [
+      { id: 'k25_8_1', before: 'Der Direktor teilte mit, die Schule ', after: ' in ein neues Gebäude umziehen.', ans: ['werde'], hint: 'die Schule (3. os. l.poj.) → werde.' },
+      { id: 'k25_8_2', before: 'Das Unternehmen erklärte, dass ich keinen Ausbildungsplatz bekommen ', after: '.', ans: ['würde'], hint: 'ich + Futur I → K2 „würde”!' },
+      { id: 'k25_8_3', before: 'Die Klassenlehrerin sagte, wir ', after: ' zwei Wochen in Ostuni verbringen.', ans: ['würden'], hint: 'wir + Futur I → K2 „würden”!' },
+      { id: 'k25_8_4', before: 'Rosa hat erzählt, ihr ', after: ' diesen Sommer an den Atlantik fahren.', ans: ['würdet'], hint: 'ihr + Futur I → K2 „würdet”!' },
+      { id: 'k25_8_5', before: 'Deine Mutter hat uns berichtet, du ', after: ' bald in Portland studieren.', ans: ['werdest'], hint: 'du + Futur I → K1 „werdest”!' },
+      { id: 'k25_8_6', before: 'Der Artikel warnt, die Grünanlagen ', after: ' aus dem Stadtzentrum verschwinden.', ans: ['würden'], hint: 'die Grünanlagen (3. os. l.mn.) → K2 „würden”!' },
+      { id: 'k25_8_7', before: 'Ihr Kollege sagt, Sie ', after: ' die Praktikanten in der Firma betreuen.', ans: ['würden'], hint: 'Sie + Futur I → K2 „würden”!' },
+      { id: 'k25_8_8', before: 'Der Forscher hofft, man ', after: ' in Zukunft mehr Sonnenenergie nutzen.', ans: ['werde'], hint: 'man (3. os. l.poj.) → K1 „werde”!' }
+    ];
+
+    const K25_9_GAPS = [
+      { id: 'v1', verb: 'schenkte → Perfekt (1)', ans: ['habe'], w: 'w-sm', hint: 'Präteritum „schenkte” → Konjunktiv Perfekt: habe … geschenkt.' },
+      { id: 'v2', verb: 'schenkte → Perfekt (2)', ans: ['geschenkt'], w: 'w-md', hint: 'Partizip II od schenken = geschenkt.' },
+      { id: 'v3', verb: 'sagte → Perfekt', ans: ['gesagt'], w: 'w-sm', hint: 'habe … geschenkt und (habe) … gesagt.' },
+      { id: 'v4', verb: 'sind', ans: ['seien'], w: 'w-sm', hint: 'Wir sind → Sie seien (3. os. l.mn. od sein!).' },
+      { id: 'v5', verb: 'werde', ans: ['werde'], w: 'w-sm', hint: 'Ich werde → Er werde (3. os. l.poj. Futur I).' },
+      { id: 'v6', verb: 'hört (auf)', ans: ['höre'], w: 'w-sm', hint: 'seine Liebe (3. os. l.poj.) → höre … auf.' },
+      { id: 'v7', verb: 'fuhr → Perfekt (1)', ans: ['sei'], w: 'w-sm', hint: 'fahren łączy się z sein → Er sei … gefahren.' },
+      { id: 'v8', verb: 'fuhr → Perfekt (2)', ans: ['gefahren'], w: 'w-md', hint: 'Partizip II od fahren = gefahren.' },
+      { id: 'v9', verb: 'kaufte → Perfekt (1)', ans: ['habe'], w: 'w-sm', hint: 'kaufen łączy się z haben → habe … gekauft.' },
+      { id: 'v10', verb: 'kaufte → Perfekt (2)', ans: ['gekauft'], w: 'w-sm', hint: 'Partizip II od kaufen = gekauft.' },
+      { id: 'v11', verb: 'pflanzte → Perfekt (1)', ans: ['habe'], w: 'w-sm', hint: 'pflanzen → habe … gepflanzt.' },
+      { id: 'v12', verb: 'pflanzte → Perfekt (2)', ans: ['gepflanzt'], w: 'w-md', hint: 'Partizip II od pflanzen = gepflanzt.' },
+      { id: 'v13', verb: 'werde (bauen)', ans: ['werde'], w: 'w-sm', hint: 'Dort werde er … bauen.' },
+      { id: 'v14', verb: 'werden (heiraten)', ans: ['würden'], w: 'w-sm', hint: 'Sie (l.mn.) + Futur I → würden!' },
+      { id: 'v15', verb: 'werden (zusammenbleiben)', ans: ['würden'], w: 'w-sm', hint: 'Sie (l.mn.) + Futur I → würden!' },
+      { id: 'v16', verb: 'scheidet', ans: ['scheide'], w: 'w-sm', hint: 'der Tod (3. os. l.poj.) → scheide (K1 od scheiden).' }
+    ];
+
+    // ===================== KARTKA 1 (21 GAPS) =====================
     const CLOZE_GAPS = [
-      { id: '1', verb: 'verändern', answers: ['verändere'], hint: 'Podmiot: die Zusammenarbeit (3. os. l.poj.) → K1 od verändern (temat + -e).', rule: '3. os. l.poj., czasownik na -ern → verändere (K1).' },
+      { id: '1', verb: 'verändern', answers: ['verändere'], hint: 'Podmiot: die Zusammenarbeit (3. os. l.poj.) → K1 od verändern.', rule: '3. os. l.poj., czasownik na -ern → verändere (K1).' },
       { id: '2', verb: 'führen', answers: ['führe'], hint: 'Podmiot nadal: die Zusammenarbeit (3. os. l.poj.) → K1.', rule: '3. os. l.poj. → führe (K1).' },
-      { id: '3', verb: 'sein', answers: ['seien'], hint: 'Podmiot: Forschende (3. os. l.mn.) — uwaga: sein NIE wymaga K2!', rule: '3. os. l.mn. od sein → seien (różni się od Indikativ „sind”, więc K1!).' },
+      { id: '3', verb: 'sein', answers: ['seien'], hint: 'Podmiot: Forschende (3. os. l.mn.) — sein NIE wymaga K2!', rule: '3. os. l.mn. od sein → seien (K1!).' },
       { id: '4', verb: 'sinken', answers: ['sinke'], hint: 'Podmiot: die Wahrscheinlichkeit (3. os. l.poj.) → K1.', rule: '3. os. l.poj. → sinke (K1).' },
-      { id: '5', verb: 'arbeiten', answers: ['arbeiteten', 'arbeiten würden'], hint: 'Podmiot: die Beteiligten (3. os. l.mn.) — K1 „arbeiten” = Indikativ! Zastosuj Ersatzregel (zdanie z wenn).', rule: '3. os. l.mn., K1 = Indikativ → K2 „arbeiteten” (lub „arbeiten würden” w zdaniu pobocznym).' },
+      { id: '5', verb: 'arbeiten', answers: ['arbeiteten', 'arbeiten würden'], hint: 'Podmiot: die Beteiligten (3. os. l.mn.) — K1 = Indikativ! (zdanie z wenn).', rule: '3. os. l.mn., K1 = Indikativ → K2 „arbeiteten” lub „arbeiten würden”.' },
       { id: '6', verb: 'sein', answers: ['sei'], hint: 'Podmiot: der Mangel (3. os. l.poj.) → K1 od sein.', rule: '3. os. l.poj. od sein → sei (K1).' },
       { id: '7', verb: 'entstehen', answers: ['entstehe'], hint: 'Podmiot: der (= der Mangel, 3. os. l.poj.) → K1.', rule: '3. os. l.poj. → entstehe (K1).' },
-      { id: '8', verb: 'führen', answers: ['führten', 'führen würden'], hint: 'Podmiot: persönliche Begegnungen (3. os. l.mn.) — K1 „führen” = Indikativ! (zdanie z weil).', rule: '3. os. l.mn., K1 = Indikativ → K2 „führten” (lub „führen würden” w zdaniu pobocznym).' },
-      { id: '9', verb: 'sein', answers: ['sei'], hint: 'Podmiot: Eine weitere mögliche Erklärung (3. os. l.poj.) → K1 od sein.', rule: '3. os. l.poj. od sein → sei (K1).' },
-      { id: '10', verb: 'vorantreiben', twoPart: true, answers: ['treibe', 'voran'], hint: 'Zdanie główne po „denn” (rozdzielnie złożony!) — podmiot: eine starke Intensität (3. os. l.poj.).', rule: 'Czasownik rozdzielnie złożony w zdaniu głównym: treibe … voran (K1).' },
-      { id: '11', verb: 'zusammenführen', answers: ['zusammenführe'], hint: 'Zdanie poboczne (indem) — czasownik NIE rozdziela się! Podmiot: sie (= Intensität, 3. os. l.poj.).', rule: 'Zdanie poboczne (indem), 3. os. l.poj. → zusammenführe (K1).' },
-      { id: '12', verb: 'können', answers: ['könne'], hint: 'Podmiot: die Onlinekommunikation (3. os. l.poj.) → modalny w K1.', rule: '3. os. l.poj. modalny können → könne (K1).' },
-      { id: '13', verb: 'kommunizieren', answers: ['kommuniziere'], hint: 'Podmiot: man (3. os. l.poj.) → K1.', rule: '3. os. l.poj. (man) → kommuniziere (K1).' },
-      { id: '14', verb: 'aufgebaut sein', twoPart: true, answers: ['sei', 'aufgebaut'], hint: 'Zustandspassiv (strona bierna stanu) — podmiot: Die Art (3. os. l.poj.).', rule: 'Strona bierna stanu (3. os. l.poj.): sei … aufgebaut (K1).' },
+      { id: '8', verb: 'führen', answers: ['führten', 'führen würden'], hint: 'Podmiot: persönliche Begegnungen (3. os. l.mn.) — K1 = Indikativ!', rule: '3. os. l.mn., K1 = Indikativ → K2 „führten” lub „führen würden”.' },
+      { id: '9', verb: 'sein', answers: ['sei'], hint: 'Podmiot: Eine weitere mögliche Erklärung (3. os. l.poj.) → sei.', rule: '3. os. l.poj. od sein → sei (K1).' },
+      { id: '10', verb: 'vorantreiben', twoPart: true, answers: ['treibe', 'voran'], hint: 'Zdanie główne po „denn” (rozdzielnie złożony!) — podmiot: eine starke Intensität.', rule: 'Czasownik rozdzielnie złożony w zdaniu głównym: treibe … voran (K1).' },
+      { id: '11', verb: 'zusammenführen', answers: ['zusammenführe'], hint: 'Zdanie poboczne (indem) — nie rozdzielaj!', rule: 'Zdanie poboczne (indem), 3. os. l.poj. → zusammenführe (K1).' },
+      { id: '12', verb: 'können', answers: ['könne'], hint: 'Podmiot: die Onlinekommunikation (3. os. l.poj.) → könne.', rule: '3. os. l.poj. modalny können → könne (K1).' },
+      { id: '13', verb: 'kommunizieren', answers: ['kommuniziere'], hint: 'Podmiot: man (3. os. l.poj.) → kommuniziere.', rule: '3. os. l.poj. (man) → kommuniziere (K1).' },
+      { id: '14', verb: 'aufgebaut sein', twoPart: true, answers: ['sei', 'aufgebaut'], hint: 'Zustandspassiv (strona bierna stanu) — podmiot: Die Art.', rule: 'Strona bierna stanu (3. os. l.poj.): sei … aufgebaut (K1).' },
       { id: '15', verb: 'behindern', answers: ['behindere', 'behindre'], hint: 'Podmiot: Das (3. os. l.poj.) → K1 od czasownika na -ern.', rule: '3. os. l.poj., czasownik na -ern → behindere (K1).' },
-      { id: '16', verb: 'hervorbringen', answers: ['hervorbringe'], hint: 'Zdanie przydawkowe (die = die zwanglose Unterhaltung, 3. os. l.poj.) — nie rozdzielaj!', rule: 'Zdanie poboczne, 3. os. l.poj. → hervorbringe (K1).' },
-      { id: '17', verb: 'erschweren', answers: ['erschwere'], hint: 'Podmiot: die Onlinekommunikation (3. os. l.poj.) → K1.', rule: '3. os. l.poj. → erschwere (K1).' },
-      { id: '18', verb: 'können', answers: ['könne'], hint: 'Podmiot: die Kommunikation (3. os. l.poj.) → modalny w K1.', rule: '3. os. l.poj. modalny können → könne (K1).' },
-      { id: '19', verb: 'einschränken', answers: ['einschränke'], hint: 'Zdanie z „dass” — czasownik rozdzielnie złożony zostaje razem na końcu! Podmiot: die Konzentration.', rule: 'Zdanie poboczne (dass), 3. os. l.poj. → einschränke (K1).' },
-      { id: '20', verb: 'beeinträchtigen', answers: ['beeinträchtige'], hint: 'Podmiot: Dies (3. os. l.poj.) → K1.', rule: '3. os. l.poj. → beeinträchtige (K1).' },
-      { id: '21', verb: 'liegen', answers: ['liege'], hint: 'Podmiot: die (= die geistige Fähigkeit, 3. os. l.poj.) → K1.', rule: '3. os. l.poj. (odnosi się do „die geistige Fähigkeit”) → liege (K1).' }
+      { id: '16', verb: 'hervorbringen', answers: ['hervorbringe'], hint: 'Zdanie przydawkowe (die = die zwanglose Unterhaltung) — nie rozdzielaj!', rule: 'Zdanie poboczne, 3. os. l.poj. → hervorbringe (K1).' },
+      { id: '17', verb: 'erschweren', answers: ['erschwere'], hint: 'Podmiot: die Onlinekommunikation (3. os. l.poj.) → erschwere.', rule: '3. os. l.poj. → erschwere (K1).' },
+      { id: '18', verb: 'können', answers: ['könne'], hint: 'Podmiot: die Kommunikation (3. os. l.poj.) → könne.', rule: '3. os. l.poj. modalny können → könne (K1).' },
+      { id: '19', verb: 'einschränken', answers: ['einschränke'], hint: 'Zdanie z „dass” — nie rozdzielaj!', rule: 'Zdanie poboczne (dass), 3. os. l.poj. → einschränke (K1).' },
+      { id: '20', verb: 'beeinträchtigen', answers: ['beeinträchtige'], hint: 'Podmiot: Dies (3. os. l.poj.) → beeinträchtige.', rule: '3. os. l.poj. → beeinträchtige (K1).' },
+      { id: '21', verb: 'liegen', answers: ['liege'], hint: 'Podmiot: die (= die geistige Fähigkeit, 3. os. l.poj.) → liege.', rule: '3. os. l.poj. (odnosi się do „die geistige Fähigkeit”) → liege (K1).' }
     ];
 
-    // ===================== SET 2: BĘZA ĆW. 222 (10 SENTENCES, 17 GAPS) =====================
-    const BEZA_222 = [
-      {
-        num: 1,
-        parts: ['Ein Bekannter erzählte mir, dass er selten ins Theater ', { id: 'b222_1', verb: 'gehen', ans: ['gehe'], w: 'w-sm' }, '.'],
-        hint: '3. os. l.poj. (er) → K1 od gehen.'
-      },
-      {
-        num: 2,
-        parts: ['Friedrich der Große sagte einmal, dass er der erste Diener des Staates ', { id: 'b222_2', verb: 'sein', ans: ['sei'], w: 'w-sm' }, '.'],
-        hint: '3. os. l.poj. od sein → sei.'
-      },
-      {
-        num: 3,
-        parts: [
-          'Der Patient fragte den Arzt, ob er im Bett liegen bleiben ', { id: 'b222_3a', verb: 'müssen', ans: ['müsse'], w: 'w-sm' },
-          ', oder ob er wenigstens ab und zu aufstehen ', { id: 'b222_3b', verb: 'dürfen', ans: ['dürfe'], w: 'w-sm' },
-          ', wie lange die Krankheit wohl ', { id: 'b222_3c', verb: 'dauern', ans: ['dauere', 'daure'], w: 'w-sm' },
-          ' und ob er überhaupt wieder ganz gesund ', { id: 'b222_3d', verb: 'werden', ans: ['werde'], w: 'w-sm' }, '.'
-        ],
-        hint: 'Wszystkie 4 podmioty to 3. os. l.poj. (er / die Krankheit) → K1: müsse, dürfe, dauere, werde.'
-      },
-      {
-        num: 4,
-        parts: [
-          'Die Zeitung berichtete, dass große Teile der Wälder von einem allmählichen Absterben bedroht ', { id: 'b222_4a', verb: 'sein', ans: ['seien'], w: 'w-sm' },
-          '. Nicht nur die Nadel-, sondern auch die Laubbäume ', { id: 'b222_4b', verb: 'werden', ans: ['würden'], w: 'w-sm' },
-          ' geschädigt. Sie ', { id: 'b222_4c', verb: 'reagieren', ans: ['reagierten', 'würden reagieren'], w: 'w-md' },
-          ' zum Teil noch empfindlicher als die Nadelhölzer.'
-        ],
-        hint: 'Wszystko w 3. os. l.mn.! sein → seien (K1 zostaje!), werden → würden (K2!), reagieren → reagierten (K2!).'
-      },
-      {
-        num: 5,
-        parts: ['Er glaubte, dass man ihn schon seit langem vergessen ', { id: 'b222_5', verb: 'haben', ans: ['habe'], w: 'w-sm' }, '.'],
-        hint: 'Konjunktiv Perfekt (podmiot: man, 3. os. l.poj.) → habe.'
-      },
-      {
-        num: 6,
-        parts: ['Man fürchtete, dass bei dem Unglück viele Menschen den Tod gefunden ', { id: 'b222_6', verb: 'haben', ans: ['hätten'], w: 'w-sm' }, '.'],
-        hint: 'Podmiot: viele Menschen (3. os. l.mn.)! K1 „haben” = Indikativ → K2 „hätten”!'
-      },
-      {
-        num: 7,
-        parts: ['Der Dieb dachte, dass er von niemandem gesehen worden ', { id: 'b222_7', verb: 'sein', ans: ['sei'], w: 'w-sm' }, '.'],
-        hint: 'Passiv Perfekt (gesehen worden + sein w 3. os. l.poj.) → sei.'
-      },
-      {
-        num: 8,
-        parts: ['Er sagte mir, er ', { id: 'b222_8a', verb: 'sein', ans: ['sei'], w: 'w-sm' }, ' abgereist, sobald er das Geld bekommen ', { id: 'b222_8b', verb: 'haben', ans: ['habe'], w: 'w-sm' }, '.'],
-        hint: 'abreisen łączy się z „sein” (sei), bekommen z „haben” (habe).'
-      },
-      {
-        num: 9,
-        parts: [
-          'Die Zeitung meldete, dass die Bevölkerung wegen der Überschwemmung ', { id: 'b222_9a', verb: 'haben', ans: ['habe'], w: 'w-sm' },
-          ' fliehen müssen. Wenn das Unwetter nicht bald ', { id: 'b222_9b', verb: 'aufhören', ans: ['aufhöre'], w: 'w-md' },
-          ', ', { id: 'b222_9c', verb: 'wissen', ans: ['wisse', 'wüsste'], w: 'w-sm' }, ' niemand Hilfe und Rat.'
-        ],
-        hint: 'die Bevölkerung (l.poj.) + podwójny bezokolicznik → habe; das Unwetter → aufhöre; niemand → wisse.'
-      },
-      {
-        num: 10,
-        parts: ['Er bat mich, ich ', { id: 'b222_10', verb: 'mögen / sollen', ans: ['möge', 'solle'], w: 'w-sm' }, ' ihn morgen besuchen.'],
-        hint: 'Uprzejma prośba (er bat mich) → möge (lub solle).'
-      }
+    // ===================== RAPID TRAINER: K1 vs K2 (20 ITEMS) =====================
+    const TRAINER_ITEMS = [
+      { prompt: 'ich + haben', ctx: 'Der Chef teilte mit, ich … 39 Überstunden.', ans: 'K2', form: 'ich hätte', why: 'K1 „ich habe” = Indikativ „ich habe” → zamiana na K2.' },
+      { prompt: 'sie (l.mn.) + sein', ctx: 'Die Geschäfte … am Sonntag geöffnet.', ans: 'K1', form: 'sie seien', why: 'Indikativ to „sind”, a K1 to „seien” — różnią się, więc zostaje K1!' },
+      { prompt: 'ihr + sein', ctx: 'Ihr habt gemeint, ihr … einverstanden.', ans: 'K1', form: 'ihr seiet', why: 'Indikativ „seid” ≠ K1 „seiet” → zostaje K1!' },
+      { prompt: 'ihr + werden (Futur)', ctx: 'Rosa erzählte, ihr … an den Atlantik fahren.', ans: 'K2', form: 'ihr würdet', why: 'K1 „ihr werdet” = Indikativ → zamiana na K2 „würdet”!' },
+      { prompt: 'du + haben', ctx: 'Du hast versichert, dass du genug Geld …', ans: 'K1', form: 'du habest', why: 'Indikativ „du hast” ≠ K1 „du habest” → zostaje K1!' },
+      { prompt: 'du + werden', ctx: 'Der Arzt versicherte, du … informiert.', ans: 'K1', form: 'du werdest', why: 'Indikativ „du wirst” ≠ K1 „du werdest” → zostaje K1!' },
+      { prompt: 'wir + können', ctx: '7 Millionen Deutsche … nicht richtig lesen.', ans: 'K2', form: 'könnten', why: 'K1 „können” = Indikativ → zamiana na K2 „könnten”!' },
+      { prompt: 'ich + können', ctx: 'Sag mir nicht ständig, ich … das nicht verstehen!', ans: 'K1', form: 'ich könne', why: 'Indikativ „ich kann” ≠ K1 „ich könne” → zostaje K1!' },
+      { prompt: 'wir + haben (Perfekt)', ctx: 'Der Lehrer versicherte, dass wir die Prüfung bestanden …', ans: 'K2', form: 'wir hätten', why: 'K1 „wir haben” = Indikativ → zamiana na K2 „hätten”!' },
+      { prompt: 'er + gelten', ctx: 'Die Richter erklärten, dass das Gesetz nicht …', ans: 'K1', form: 'es gelte', why: 'Indikativ „es gilt” ≠ K1 „es gelte” → zostaje K1!' },
+      { prompt: 'es + geben', ctx: 'Der Premierminister erklärte, es … keinen Grund zur Panik.', ans: 'K1', form: 'es gebe', why: 'Indikativ „es gibt” ≠ K1 „es gebe” → zostaje K1!' },
+      { prompt: 'die Piloten (l.mn.) + streiken', ctx: 'Ich habe gehört, dass die Piloten …', ans: 'K2', form: 'streiken würden / streikten', why: 'K1 „streiken” = Indikativ → zamiana na K2 / würde!' },
+      { prompt: 'ich + sein', ctx: 'Warum hast du gefragt, ob ich Pole …?', ans: 'K1', form: 'ich sei', why: 'Indikativ „ich bin” ≠ K1 „ich sei” → zostaje K1!' },
+      { prompt: 'ich + werden (Futur)', ctx: 'Das Unternehmen erklärte, dass ich keinen Platz bekommen …', ans: 'K2', form: 'ich würde', why: 'K1 „ich werde” = Indikativ → zamiana na K2 „würde”!' },
+      { prompt: 'man + werden (Futur)', ctx: 'Der Forscher hofft, man … mehr Sonnenenergie nutzen.', ans: 'K1', form: 'man werde', why: 'Indikativ „man wird” ≠ K1 „man werde” → zostaje K1!' },
+      { prompt: 'die Beteiligten (l.mn.) + arbeiten', ctx: '… wenn die Beteiligten weit voneinander entfernt …', ans: 'K2', form: 'arbeiteten / arbeiten würden', why: 'K1 „arbeiten” = Indikativ → zamiana na K2 / würde!' },
+      { prompt: 'er + wollen', ctx: 'Der Autor erklärte, dass er kein Buch mehr schreiben …', ans: 'K1', form: 'er wolle', why: 'Indikativ „er will” ≠ K1 „er wolle” → zostaje K1!' },
+      { prompt: 'Sie + werden (Futur)', ctx: 'Ihr Kollege sagt, Sie … die Praktikanten betreuen.', ans: 'K2', form: 'Sie würden', why: 'K1 „Sie werden” = Indikativ → zamiana na K2 „würden”!' },
+      { prompt: 'er + sein (Perfekt)', ctx: 'Ein Flugzeug … über dem Mittelmeer abgestürzt.', ans: 'K1', form: 'sei abgestürzt', why: 'Indikativ „ist” ≠ K1 „sei” → zostaje K1!' },
+      { prompt: 'wir + sollen', ctx: 'Er sagte, wir … sofort nach Hause gehen.', ans: 'K2', form: 'wir sollten', why: 'K1 „wir sollen” = Indikativ → zamiana na K2 „sollten”!' }
     ];
 
-    // ===================== SET 3: BĘZA ĆW. 224 (12 SENTENCES) =====================
-    const BEZA_224 = [
-      { id: 'b224_1', direct: 'Ich habe keine Möglichkeit dazu.', prefix: 'Er meint, ', ans: ['er habe keine Möglichkeit dazu', 'dass er keine Möglichkeit dazu habe'], disp: 'er habe keine Möglichkeit dazu', hint: '3. os. l.poj.: ich → er, habe (K1).' },
-      { id: 'b224_2', direct: 'Ich bin hier fremd.', prefix: 'Er meint, ', ans: ['er sei hier fremd', 'dass er hier fremd sei'], disp: 'er sei hier fremd', hint: '3. os. l.poj. od sein → sei.' },
-      { id: 'b224_3', direct: 'Ich kann das nicht.', prefix: 'Er meint, ', ans: ['er könne das nicht', 'dass er das nicht könne'], disp: 'er könne das nicht', hint: '3. os. l.poj. od können → könne.' },
-      { id: 'b224_4', direct: 'Man muss das prüfen.', prefix: 'Er meint, ', ans: ['man müsse das prüfen', 'dass man das prüfen müsse'], disp: 'man müsse das prüfen', hint: '3. os. l.poj. od müssen → müsse.' },
-      { id: 'b224_5', direct: 'Wir haben zu wenig Zeit.', prefix: 'Sie meinen, ', ans: ['sie hätten zu wenig Zeit', 'dass sie zu wenig Zeit hätten'], disp: 'sie hätten zu wenig Zeit', hint: '3. os. l.mn. od haben: K1 = Indikativ → K2 „hätten”!' },
-      { id: 'b224_6', direct: 'Wir sind zu arm.', prefix: 'Sie meinen, ', ans: ['sie seien zu arm', 'dass sie zu arm seien'], disp: 'sie seien zu arm', hint: '3. os. l.mn. od sein → seien (K1 zostaje!).' },
-      { id: 'b224_7', direct: 'Ich darf keine Zigaretten rauchen.', prefix: 'Er meint, ', ans: ['er dürfe keine Zigaretten rauchen', 'dass er keine Zigaretten rauchen dürfe'], disp: 'er dürfe keine Zigaretten rauchen', hint: '3. os. l.poj. od dürfen → dürfe.' },
-      { id: 'b224_8', direct: 'Das wird nicht geprüft.', prefix: 'Er meint, ', ans: ['das werde nicht geprüft', 'dass das nicht geprüft werde'], disp: 'das werde nicht geprüft', hint: 'Passiv Präsens (l.poj.): wird → werde.' },
-      { id: 'b224_9', direct: 'Solche Angaben werden nicht verlangt.', prefix: 'Er meint, ', ans: ['solche Angaben würden nicht verlangt', 'dass solche Angaben nicht verlangt würden'], disp: 'solche Angaben würden nicht verlangt', hint: 'Passiv Präsens (l.mn.): K1 „werden” = Indikativ → K2 „würden”!' },
-      { id: 'b224_10', direct: 'Einige Mitarbeiter müssen sich umschulen.', prefix: 'Er meint, ', ans: ['einige Mitarbeiter müssten sich umschulen', 'dass sich einige Mitarbeiter umschulen müssten', 'dass einige Mitarbeiter sich umschulen müssten'], disp: 'einige Mitarbeiter müssten sich umschulen', hint: '3. os. l.mn. od müssen → K2 „müssten”!' },
-      { id: 'b224_11', direct: 'Unsere Fabriken haben das nicht produziert.', prefix: 'Sie meinen, ', ans: ['ihre Fabriken hätten das nicht produziert', 'dass ihre Fabriken das nicht produziert hätten'], disp: 'ihre Fabriken hätten das nicht produziert', hint: 'Unsere → ihre; Fabriken (l.mn.) + haben → K2 „hätten”!' },
-      { id: 'b224_12', direct: 'Die Steuerpolitik wurde wieder einmal zu stark kritisiert.', prefix: 'Er meint, ', ans: ['die Steuerpolitik sei wieder einmal zu stark kritisiert worden', 'dass die Steuerpolitik wieder einmal zu stark kritisiert worden sei'], disp: 'die Steuerpolitik sei wieder einmal zu stark kritisiert worden', hint: 'Passiv Präteritum → Konjunktiv Passiv Perfekt: sei … kritisiert worden!' }
-    ];
-
-    // ===================== SET 4: BĘZA ĆW. 225 (10 IMPERATIVES) =====================
-    const BEZA_225 = [
-      { id: 'b225_1', direct: 'Fahren Sie vorsichtig!', prefix: 'Er sagte, ', ans: ['ich solle vorsichtig fahren', 'dass ich vorsichtig fahren solle', 'ich möge vorsichtig fahren'], disp: 'ich solle vorsichtig fahren', hint: 'Imperativ (Sie → ich) + sollen w K1: ich solle … fahren.' },
-      { id: 'b225_2', direct: 'Fragen Sie den Chef danach!', prefix: 'Er sagte, ', ans: ['ich solle den Chef danach fragen', 'dass ich den Chef danach fragen solle', 'ich möge den Chef danach fragen'], disp: 'ich solle den Chef danach fragen', hint: 'ich solle + dopełnienie + fragen na końcu.' },
-      { id: 'b225_3', direct: 'Prüfen Sie das Material!', prefix: 'Er sagte, ', ans: ['ich solle das Material prüfen', 'dass ich das Material prüfen solle', 'ich möge das Material prüfen'], disp: 'ich solle das Material prüfen', hint: 'ich solle das Material prüfen.' },
-      { id: 'b225_4', direct: 'Schreib den Text ab!', prefix: 'Er sagte, ', ans: ['ich solle den Text abschreiben', 'dass ich den Text abschreiben solle'], disp: 'ich solle den Text abschreiben', hint: 'Czasownik rozdzielnie złożony wraca do bezokolicznika: abschreiben!' },
-      { id: 'b225_5', direct: 'Sieh dir diesen Film an!', prefix: 'Er sagte, ', ans: ['ich solle mir diesen Film ansehen', 'dass ich mir diesen Film ansehen solle'], disp: 'ich solle mir diesen Film ansehen', hint: 'dir → mir; ansehen wraca jako bezokolicznik na koniec!' },
-      { id: 'b225_6', direct: 'Schaffen Sie sich diesen Apparat an!', prefix: 'Er sagte, ', ans: ['ich solle mir diesen Apparat anschaffen', 'dass ich mir diesen Apparat anschaffen solle'], disp: 'ich solle mir diesen Apparat anschaffen', hint: 'sich → mir; anschaffen na końcu!' },
-      { id: 'b225_7', direct: 'Geht sofort nach Hause!', prefix: 'Er sagte, ', ans: ['wir sollten sofort nach Hause gehen', 'dass wir sofort nach Hause gehen sollten'], disp: 'wir sollten sofort nach Hause gehen', hint: 'Geht (ihr) → wir! K1 „wir sollen” = Indikativ → K2 „wir sollten”!' },
-      { id: 'b225_8', direct: 'Hört euch diesen Vortrag an!', prefix: 'Er sagte, ', ans: ['wir sollten uns diesen Vortrag anhören', 'dass wir uns diesen Vortrag anhören sollten'], disp: 'wir sollten uns diesen Vortrag anhören', hint: 'Hört (ihr) → wir sollten; euch → uns; anhören!' },
-      { id: 'b225_9', direct: 'Geh auf keinen Fall durch den Park!', prefix: 'Er sagte, ', ans: ['ich solle auf keinen Fall durch den Park gehen', 'dass ich auf keinen Fall durch den Park gehen solle'], disp: 'ich solle auf keinen Fall durch den Park gehen', hint: 'ich solle auf keinen Fall durch den Park gehen.' },
-      { id: 'b225_10', direct: 'Besuchen Sie mich bitte morgen!', prefix: 'Er sagte, ', ans: ['ich möge ihn morgen besuchen', 'ich solle ihn morgen besuchen', 'dass ich ihn morgen besuchen möge', 'dass ich ihn morgen besuchen solle'], disp: 'ich möge ihn morgen besuchen (lub: ich solle ihn morgen besuchen)', hint: '„bitte” → uprzejma prośba (möge lub solle); mich → ihn!' }
-    ];
-
-    // ===================== SET 5: BĘZA ĆW. 223 (KEY EXAM ITEMS) =====================
-    const BEZA_223 = [
-      { id: 'b223_1', direct: 'Der Reisende fragte den Schaffner: „Wo muss ich umsteigen?“', prefix: 'Der Reisende fragte den Schaffner, ', ans: ['wo er umsteigen müsse'], disp: 'wo er umsteigen müsse', hint: 'W-Frage → wo + szyk końcowy + ich→er + müsse.' },
-      { id: 'b223_2', direct: 'Der Reisende fragte den Schaffner: „Hat der Zug Verspätung?“', prefix: 'Der Reisende fragte den Schaffner, ', ans: ['ob der Zug Verspätung habe'], disp: 'ob der Zug Verspätung habe', hint: 'Pytanie Tak/Nie → ob + szyk końcowy + habe.' },
-      { id: 'b223_3', direct: 'Der Reisende fragte den Schaffner: „Um wie viel Uhr werden wir nach Stuttgart kommen?“', prefix: 'Der Reisende fragte den Schaffner, ', ans: ['um wie viel Uhr sie nach Stuttgart kommen würden'], disp: 'um wie viel Uhr sie nach Stuttgart kommen würden', hint: 'wir → sie (l.mn.): Futur I „werden” = Indikativ → K2 „würden” na końcu!' },
-      { id: 'b223_4', direct: 'Der Fremde fragte den Schutzmann: „Wo ist die Post?“', prefix: 'Der Fremde fragte den Schutzmann, ', ans: ['wo die Post sei'], disp: 'wo die Post sei', hint: 'W-Frage → wo + sei na końcu.' },
-      { id: 'b223_5', direct: 'Der Fremde fragte den Schutzmann: „Ist der Weg dorthin weit?“', prefix: 'Der Fremde fragte den Schutzmann, ', ans: ['ob der Weg dorthin weit sei'], disp: 'ob der Weg dorthin weit sei', hint: 'Pytanie Tak/Nie → ob + sei na końcu.' },
-      { id: 'b223_6', direct: 'Der Fremde fragte den Schutzmann: „Wann wird die Post geschlossen?“', prefix: 'Der Fremde fragte den Schutzmann, ', ans: ['wann die Post geschlossen werde'], disp: 'wann die Post geschlossen werde', hint: 'W-Frage + Passiv Präsens → werde na końcu.' },
-      { id: 'b223_7', direct: 'Der Fremde fragte den Schutzmann: „Kann ich mit der Straßenbahn bis zur Post fahren?“', prefix: 'Der Fremde fragte den Schutzmann, ', ans: ['ob er mit der Straßenbahn bis zur Post fahren könne'], disp: 'ob er mit der Straßenbahn bis zur Post fahren könne', hint: 'ob + ich→er + könne na końcu.' },
-      { id: 'b223_8', direct: 'Der Vater sagte zu Inge: „Komm heute pünktlich nach Hause!“', prefix: 'Der Vater sagte zu Inge, ', ans: ['sie solle heute pünktlich nach Hause kommen', 'dass sie heute pünktlich nach Hause kommen solle'], disp: 'sie solle heute pünktlich nach Hause kommen', hint: 'Imperativ skierowany do Inge → sie solle … kommen.' },
-      { id: 'b223_9', direct: 'In der Abendzeitung stand: „Bei dem Verkehrsunfall wurden drei Personen verletzt.“', prefix: 'In der Abendzeitung stand, ', ans: ['bei dem Verkehrsunfall seien drei Personen verletzt worden', 'dass bei dem Verkehrsunfall drei Personen verletzt worden seien'], disp: 'bei dem Verkehrsunfall seien drei Personen verletzt worden', hint: 'Passiv Präteritum (l.mn.) → seien … verletzt worden!' },
-      { id: 'b223_10', direct: 'In der Abendzeitung stand: „Der schuldige Lastwagenfahrer wurde verhaftet.“', prefix: 'In der Abendzeitung stand, ', ans: ['der schuldige Lastwagenfahrer sei verhaftet worden', 'dass der schuldige Lastwagenfahrer verhaftet worden sei'], disp: 'der schuldige Lastwagenfahrer sei verhaftet worden', hint: 'Passiv Präteritum (l.poj.) → sei verhaftet worden!' }
-    ];
-
-    // ===================== MOCK QUIZ (2 SETS x 20 PTS) =====================
+    // ===================== MOCK QUIZ (SET A = KARTA 25, SET B = NEW) =====================
     const QUIZ_SETS = {
       A: {
         partA: [
-          { id: 'qa1', prompt: 'ich + haben', answers: ['hätte'], hint: 'K1 „ich habe” = Indikativ → użyj K2.', tag: 'Ersatzregel (ich)' },
-          { id: 'qa2', prompt: 'sie (l.mn.) + sein', answers: ['seien'], hint: 'Uwaga: czy K1 od sein pokrywa się z Indikativ „sind”?', tag: 'Odmiana sein' },
+          { id: 'qa1', prompt: 'ihr + sein (K1)', answers: ['seiet'], hint: 'Karta 25, str. 91: ihr seid → ihr seiet!', tag: 'Odmiana sein (ihr)' },
+          { id: 'qa2', prompt: 'du + haben (K1)', answers: ['habest'], hint: 'Karta 25 Zad. 4: du hast → du habest!', tag: 'Odmiana du (K1)' },
+          { id: 'qa3', prompt: 'ich + haben (mowa zależna)', answers: ['hätte'], hint: 'K1 „ich habe” = Indikativ → K2 „hätte”!', tag: 'Ersatzregel (ich)' },
+          { id: 'qa4', prompt: 'ihr + werden (Futur I)', answers: ['würdet'], hint: 'Karta 25 Zad. 8: K1 „werdet” = Indikativ → K2 „würdet”!', tag: 'Konjunktiv I Futur' },
+          { id: 'qa5', prompt: 'es + gelten (K1)', answers: ['gelte'], hint: 'Karta 25 Zad. 1: bez zmiany e→i!', tag: 'Odmiana K1 (mocne)' }
+        ],
+        partBTitle: 'Zadanie 2 (7 pkt) — Luki w stylu Karty 25 (Zad. 2 & 8)',
+        partB: [
+          { id: 'qb1', verb: 'müssen', answers: ['müsse'], hint: 'unsere Heizung (3. os. l.poj.) → müsse.', tag: 'Czasowniki modalne' },
+          { id: 'qb2', verb: 'sein', answers: ['sei'], hint: 'die Arbeitslosigkeit (l.poj.) → sei.', tag: 'Konjunktiv Perfekt' },
+          { id: 'qb3', verb: 'werden', answers: ['werdest'], hint: 'du + Passiv Präsens → werdest.', tag: 'Odmiana du (K1)' },
+          { id: 'qb4', verb: 'können', answers: ['könnten'], hint: 'Die Beckers (3. os. l.mn.) → K2 könnten.', tag: 'Ersatzregel (l.mn.)' },
+          { id: 'qb5', verb: 'sein', answers: ['seien'], hint: 'die Geschäfte (3. os. l.mn.) → seien (K1!).', tag: 'Odmiana sein' },
+          { id: 'qb6', verb: 'werden', answers: ['würde'], hint: 'dass ich … bekommen → K2 würde!', tag: 'Konjunktiv I Futur' },
+          { id: 'qb7', verb: 'werden', answers: ['würden'], hint: 'die Grünanlagen (3. os. l.mn.) → K2 würden.', tag: 'Konjunktiv I Futur' }
+        ],
+        partBHtml: (inp) => `
+          1. Im Brief steht, unsere Heizung ${inp('qb1','w-sm')} demnächst repariert werden.<br>
+          2. Das Fernsehen berichtet, dass die Arbeitslosigkeit gestiegen ${inp('qb2','w-sm')}.<br>
+          3. Der Arzt hat mir versichert, du ${inp('qb3','w-sm')} über die Ergebnisse informiert.<br>
+          4. Die Beckers schreiben, sie ${inp('qb4','w-sm')} uns im September besuchen.<br>
+          5. Ich habe gelesen, dass die Geschäfte am Sonntag geöffnet ${inp('qb5','w-sm')}.<br>
+          6. Das Unternehmen erklärte, dass ich keinen Ausbildungsplatz bekommen ${inp('qb6','w-sm')}.<br>
+          7. Der Artikel warnt, die Grünanlagen ${inp('qb7','w-sm')} aus dem Stadtzentrum verschwinden.
+        `,
+        partC: [
+          { id: 'qc1', direct: 'Frau Hagel sagt: „Mein Mann hat unsere Wohnung selbst renoviert.“', prefix: 'Frau Hagel sagte, ', answers: ['ihr Mann habe ihre Wohnung selbst renoviert', 'dass ihr Mann ihre Wohnung selbst renoviert habe'], display: 'ihr Mann habe ihre Wohnung selbst renoviert', hint: 'Karta 25, str. 90: mein → ihr, unsere → ihre.', tag: 'Szyk i zaimki' },
+          { id: 'qc2', direct: 'Der Journalist fragt den Abgeordneten: „Warum haben Sie gegen das Projekt gestimmt?“', prefix: 'Der Journalist fragte den Abgeordneten, ', answers: ['warum er gegen das Projekt gestimmt habe'], display: 'warum er gegen das Projekt gestimmt habe', hint: 'Karta 25, str. 90: W-Frage + habe na końcu.', tag: 'Pytania (W-Fragen)' },
+          { id: 'qc3', direct: 'Warum hast du mich gefragt: „Bist du Pole“? (ob)', prefix: 'Warum hast du mich gefragt, ', answers: ['ob ich Pole sei'], display: 'ob ich Pole sei', hint: 'Karta 25 Zad. 4: ob + ich + sei.', tag: 'Pytania (ob)' },
+          { id: 'qc4', direct: 'Der Chef teilte mir mit: „Sie haben 39 Überstunden.“', prefix: 'Der Chef teilte mir mit, ', answers: ['ich hätte 39 Überstunden', 'dass ich 39 Überstunden hätte'], display: 'ich hätte 39 Überstunden', hint: 'Karta 25 Zad. 5: Sie → ich, K2 hätte!', tag: 'Ersatzregel (ich)' },
+          { id: 'qc5', direct: 'In der SMS steht: „Die Festspiele sind abgesagt worden.“ (dass)', prefix: 'In der SMS steht, ', answers: ['dass die Festspiele abgesagt worden seien'], display: 'dass die Festspiele abgesagt worden seien', hint: 'Karta 25 Zad. 7: Passiv Perfekt (l.mn.) → abgesagt worden seien.', tag: 'Strona bierna (Passiv)' },
+          { id: 'qc6', direct: 'Der Premierminister erklärte: „Es gibt keinen Grund zur Panik.“', prefix: 'Der Premierminister erklärte, ', answers: ['es gebe keinen Grund zur Panik', 'dass es keinen Grund zur Panik gebe'], display: 'es gebe keinen Grund zur Panik', hint: 'Karta 25 Zad. 7: gibt → gebe.', tag: 'Odmiana K1 (mocne)' },
+          { id: 'qc7', direct: 'Der Lehrer sagte zu Oliver: „Komm an die Tafel!“', prefix: 'Der Lehrer sagte zu Oliver, ', answers: ['er solle an die Tafel kommen', 'dass er an die Tafel kommen solle'], display: 'er solle an die Tafel kommen', hint: 'Karta 25, str. 90: Imperativ → er solle … kommen.', tag: 'Tryb rozkazujący' },
+          { id: 'qc8', direct: 'Die Hausverwaltung hat uns versichert: „Sie bekommen die Wohnung.“ (Konditional I)', prefix: 'Die Hausverwaltung hat uns versichert, ', answers: ['wir würden die Wohnung bekommen', 'dass wir die Wohnung bekommen würden'], display: 'wir würden die Wohnung bekommen', hint: 'Karta 25 Zad. 6: Sie → wir, Konditional I.', tag: 'Konditional I' }
+        ]
+      },
+      B: {
+        partA: [
+          { id: 'qa1', prompt: 'ich + werden (Futur)', answers: ['würde'], hint: 'K1 „ich werde” = Indikativ → K2 „würde”.', tag: 'Konjunktiv I Futur' },
+          { id: 'qa2', prompt: 'sie (l.mn.) + sein', answers: ['seien'], hint: 'sein nigdy nie przechodzi na K2!', tag: 'Odmiana sein' },
           { id: 'qa3', prompt: 'er + fahren', answers: ['fahre'], hint: 'W K1 nie ma przegłosu (ä)!', tag: 'Odmiana K1 (mocne)' },
           { id: 'qa4', prompt: 'wir + gehen', answers: ['gingen', 'würden gehen'], hint: 'K1 „wir gehen” = Indikativ → K2 lub würde + Infinitiv.', tag: 'Ersatzregel (l.mn.)' },
           { id: 'qa5', prompt: 'sie (ona) + müssen', answers: ['müsse'], hint: 'Czasownik modalny w 3. os. l.poj.', tag: 'Czasowniki modalne' }
@@ -971,10 +1020,10 @@
         partBTitle: 'Zadanie 2 (7 pkt) — Nowy tekst z lukami: Künstliche Intelligenz in der Schule',
         partB: [
           { id: 'qb1', verb: 'verändern', answers: ['verändere'], hint: 'Podmiot: die Technologie (3. os. l.poj.).', tag: 'Odmiana K1' },
-          { id: 'qb2', verb: 'sein', answers: ['seien'], hint: 'Podmiot: viele Schülerinnen und Schüler (3. os. l.mn.) — czasownik sein!', tag: 'Odmiana sein' },
+          { id: 'qb2', verb: 'sein', answers: ['seien'], hint: 'Podmiot: viele Schülerinnen und Schüler (3. os. l.mn.)!', tag: 'Odmiana sein' },
           { id: 'qb3', verb: 'nutzen', answers: ['nutzten', 'nutzen würden'], hint: 'Podmiot: sie (l.mn.) w zdaniu z „wenn” → K1 = Indikativ!', tag: 'Ersatzregel (l.mn.)' },
           { id: 'qb4', verb: 'können', answers: ['könne'], hint: 'Podmiot: ein KI-Tool (3. os. l.poj.).', tag: 'Czasowniki modalne' },
-          { id: 'qb5', verb: 'weitergeben', twoPart: true, answers: ['gebe', 'weiter'], hint: 'Zdanie główne! Czasownik rozdzielnie złożony (bez zmiany e→i!).', tag: 'Rozdzielnie złożone' },
+          { id: 'qb5', verb: 'weitergeben', twoPart: true, answers: ['gebe', 'weiter'], hint: 'Zdanie główne! Czasownik rozdzielnie złożony (bez e→i!).', tag: 'Rozdzielnie złożone' },
           { id: 'qb6', verb: 'vorbereiten', answers: ['vorbereite'], hint: 'Zdanie z „dass” — czasownik na końcu, nierozdzielony.', tag: 'Rozdzielnie złożone' },
           { id: 'qb7', verb: 'geregelt sein', twoPart: true, answers: ['sei', 'geregelt'], hint: 'Zustandspassiv (podmiot: der Einsatz, 3. os. l.poj.).', tag: 'Strona bierna (Passiv)' }
         ],
@@ -986,48 +1035,14 @@
           Deshalb ${part('qb7',0,'w-sm')} der Einsatz von KI inzwischen an vielen Schulen klar ${part('qb7',1,'w-md')} <span class="gap-verb">(<em>geregelt sein</em>)</span>.
         `,
         partC: [
-          { id: 'qc1', direct: 'Anna sagt: „Ich schreibe heute meine Hausarbeit.“', prefix: 'Anna sagt, ', answers: ['sie schreibe heute ihre Hausarbeit', 'dass sie heute ihre Hausarbeit schreibe'], display: 'sie schreibe heute ihre Hausarbeit (lub z dass)', hint: 'Präsens → K1; zamień ich → sie, meine → ihre.', tag: 'Szyk i zaimki' },
-          { id: 'qc2', direct: 'Der Zeuge erklärte: „Ich sah das Auto um 20 Uhr.“', prefix: 'Der Zeuge erklärte, ', answers: ['er habe das Auto um 20 Uhr gesehen', 'dass er das Auto um 20 Uhr gesehen habe'], display: 'er habe das Auto um 20 Uhr gesehen', hint: 'Präteritum → Konjunktiv Perfekt (habe … gesehen).', tag: 'Konjunktiv Perfekt' },
-          { id: 'qc3', direct: 'Peter berichtete: „Ich bin gestern nach Berlin gefahren.“', prefix: 'Peter berichtete, ', answers: ['er sei gestern nach Berlin gefahren', 'dass er gestern nach Berlin gefahren sei'], display: 'er sei gestern nach Berlin gefahren', hint: 'Perfekt z „sein” → sei … gefahren.', tag: 'Konjunktiv Perfekt' },
-          { id: 'qc4', direct: 'Die Reporterin fragte den Trainer: „Werden Sie Ihren Vertrag verlängern?“', prefix: 'Die Reporterin fragte den Trainer, ', answers: ['ob er seinen Vertrag verlängern werde'], display: 'ob er seinen Vertrag verlängern werde', hint: 'Pytanie Tak/Nie → ob + Futur I (werde) + Ihren → seinen.', tag: 'Pytania (ob) & Futur I' },
-          { id: 'qc5', direct: 'Der Lehrer fragte Lisa: „Warum hast du das Buch nicht gelesen?“', prefix: 'Der Lehrer fragte Lisa, ', answers: ['warum sie das Buch nicht gelesen habe'], display: 'warum sie das Buch nicht gelesen habe', hint: 'W-Frage → warum + habe na samym końcu.', tag: 'Pytania (W-Fragen)' },
+          { id: 'qc1', direct: 'Anna sagt: „Ich schreibe heute meine Hausarbeit.“', prefix: 'Anna sagt, ', answers: ['sie schreibe heute ihre Hausarbeit', 'dass sie heute ihre Hausarbeit schreibe'], display: 'sie schreibe heute ihre Hausarbeit', hint: 'ich → sie, meine → ihre.', tag: 'Szyk i zaimki' },
+          { id: 'qc2', direct: 'Der Zeuge erklärte: „Ich sah das Auto um 20 Uhr.“', prefix: 'Der Zeuge erklärte, ', answers: ['er habe das Auto um 20 Uhr gesehen', 'dass er das Auto um 20 Uhr gesehen habe'], display: 'er habe das Auto um 20 Uhr gesehen', hint: 'Präteritum → Konjunktiv Perfekt.', tag: 'Konjunktiv Perfekt' },
+          { id: 'qc3', direct: 'Peter berichtete: „Ich bin gestern nach Berlin gefahren.“', prefix: 'Peter berichtete, ', answers: ['er sei gestern nach Berlin gefahren', 'dass er gestern nach Berlin gefahren sei'], display: 'er sei gestern nach Berlin gefahren', hint: 'Perfekt z sein → sei … gefahren.', tag: 'Konjunktiv Perfekt' },
+          { id: 'qc4', direct: 'Die Reporterin fragte den Trainer: „Werden Sie Ihren Vertrag verlängern?“', prefix: 'Die Reporterin fragte den Trainer, ', answers: ['ob er seinen Vertrag verlängern werde'], display: 'ob er seinen Vertrag verlängern werde', hint: 'ob + Futur I (werde) + Ihren → seinen.', tag: 'Pytania (ob) & Futur I' },
+          { id: 'qc5', direct: 'Der Lehrer fragte Lisa: „Warum hast du das Buch nicht gelesen?“', prefix: 'Der Lehrer fragte Lisa, ', answers: ['warum sie das Buch nicht gelesen habe'], display: 'warum sie das Buch nicht gelesen habe', hint: 'warum + habe na końcu.', tag: 'Pytania (W-Fragen)' },
           { id: 'qc6', direct: 'Der Arzt sagte zu mir: „Nehmen Sie die Tabletten regelmäßig!“', prefix: 'Der Arzt sagte zu mir, ', answers: ['ich solle die Tabletten regelmäßig nehmen', 'dass ich die Tabletten regelmäßig nehmen solle', 'ich möge die Tabletten regelmäßig nehmen'], display: 'ich solle die Tabletten regelmäßig nehmen', hint: 'Imperativ → ich solle … nehmen.', tag: 'Tryb rozkazujący' },
           { id: 'qc7', direct: 'Die Eltern meinten: „Wir haben keine Zeit.“', prefix: 'Die Eltern meinten, ', answers: ['sie hätten keine Zeit', 'dass sie keine Zeit hätten'], display: 'sie hätten keine Zeit', hint: '3. os. l.mn. od haben → K2 „hätten”.', tag: 'Ersatzregel (l.mn.)' },
           { id: 'qc8', direct: 'Die Zeitung berichtete: „Die Brücke wird nächstes Jahr saniert.“', prefix: 'Die Zeitung berichtete, ', answers: ['die Brücke werde nächstes Jahr saniert', 'dass die Brücke nächstes Jahr saniert werde'], display: 'die Brücke werde nächstes Jahr saniert', hint: 'Vorgangspassiv: wird → werde.', tag: 'Strona bierna (Passiv)' }
-        ]
-      },
-      B: {
-        partA: [
-          { id: 'qa1', prompt: 'niemand + wissen', answers: ['wisse'], hint: '3. os. l.poj. od wissen (Bęza Ćw. 222) → wisse!', tag: 'Odmiana K1 (nieregularne)' },
-          { id: 'qa2', prompt: 'viele Menschen + haben (Perfekt)', answers: ['hätten'], hint: '3. os. l.mn. (Bęza Ćw. 222) → K2 hätten!', tag: 'Ersatzregel (l.mn.)' },
-          { id: 'qa3', prompt: 'einige Mitarbeiter + müssen', answers: ['müssten'], hint: '3. os. l.mn. (Bęza Ćw. 224) → K2 müssten!', tag: 'Czasowniki modalne' },
-          { id: 'qa4', prompt: 'die Laubbäume + werden (Passiv)', answers: ['würden'], hint: '3. os. l.mn. (Bęza Ćw. 222) → K2 würden!', tag: 'Strona bierna (Passiv)' },
-          { id: 'qa5', prompt: 'wir + sollen (Imperativ)', answers: ['sollten'], hint: '1. os. l.mn. (Bęza Ćw. 225) → K2 sollten!', tag: 'Tryb rozkazujący' }
-        ],
-        partBTitle: 'Zadanie 2 (7 pkt) — Relacja prasowa w stylu Bęzy (Ćw. 226 · dpa)',
-        partB: [
-          { id: 'qb1', verb: 'sein', answers: ['sei'], hint: 'Podmiot: der Ministerpräsident (Perfekt: ist zurückgetreten → sei zurückgetreten).', tag: 'Konjunktiv Perfekt' },
-          { id: 'qb2', verb: 'werden', answers: ['werde'], hint: 'Futur I, podmiot: er (3. os. l.poj.).', tag: 'Futur I' },
-          { id: 'qb3', verb: 'haben', answers: ['habe'], hint: 'Perfekt, podmiot: der FC Bayern München (3. os. l.poj.).', tag: 'Konjunktiv Perfekt' },
-          { id: 'qb4', verb: 'haben', answers: ['hätten'], hint: 'Podmiot: die Forscher (3. os. l.mn.) → K1 „haben” = Indikativ → K2!', tag: 'Ersatzregel (l.mn.)' },
-          { id: 'qb5', verb: 'werden', answers: ['würden'], hint: 'Podmiot: Erde und Mond (3. os. l.mn.) → Futur I w l.mn.!', tag: 'Futur I' },
-          { id: 'qb6', verb: 'ergeben', answers: ['ergebe'], hint: 'Podmiot: die Möglichkeit (3. os. l.poj., bez zmiany e→i!).', tag: 'Odmiana K1 (mocne)' },
-          { id: 'qb7', verb: 'sein', answers: ['seien'], hint: 'Podmiot: sie (= Fische, 3. os. l.mn.) — czasownik sein zostaje w K1!', tag: 'Odmiana sein' }
-        ],
-        partBHtml: (inp) => `
-          Die Nachrichtenagentur dpa meldete am 1. April, der bayrische Ministerpräsident ${inp('qb1','w-sm')} zurückgetreten. Nach Angaben aus seiner Umgebung ${inp('qb2','w-sm')} er sich künftig nur noch um Philosophie und Fußball kümmern. Der FC Bayern München ${inp('qb3','w-sm')} ihm bereits das Amt des Cheftrainers angeboten.
-          Außerdem berichtete die dpa, die Forscher der Freien Universität Berlin ${inp('qb4','w-sm')} herausgefunden, dass Erde und Mond sich in den nächsten 25 Jahren um 243 Kilometer näher kommen ${inp('qb5','w-sm')}. Damit ${inp('qb6','w-md')} sich die Möglichkeit, auch die Mondenergie zu nutzen.
-          Aus Hamburg hieß es, Fische schwämmen hinter den Schiffen, sodass sie schwieriger zu entdecken ${inp('qb7','w-sm')}.
-        `,
-        partC: [
-          { id: 'qc1', direct: 'Frau Hagel sagt: „Mein Mann hat unsere Wohnung selbst renoviert.“', prefix: 'Frau Hagel sagte, ', answers: ['ihr Mann habe ihre Wohnung selbst renoviert', 'dass ihr Mann ihre Wohnung selbst renoviert habe'], display: 'ihr Mann habe ihre Wohnung selbst renoviert', hint: 'Przykład z Kartki 2 (Bęza)! Zamień mein → ihr, unsere → ihre.', tag: 'Szyk i zaimki' },
-          { id: 'qc2', direct: 'Der Journalist fragt den Abgeordneten: „Warum haben Sie gegen das Projekt gestimmt?“', prefix: 'Der Journalist fragte den Abgeordneten, ', answers: ['warum er gegen das Projekt gestimmt habe'], display: 'warum er gegen das Projekt gestimmt habe', hint: 'Przykład z Kartki 2 (Bęza)! W-Frage + habe na końcu.', tag: 'Pytania (W-Fragen)' },
-          { id: 'qc3', direct: 'Der Reisende fragte den Schaffner: „Hat der Zug Verspätung?“', prefix: 'Der Reisende fragte den Schaffner, ', answers: ['ob der Zug Verspätung habe'], display: 'ob der Zug Verspätung habe', hint: 'Bęza Ćw. 223: pytanie Tak/Nie → ob + habe.', tag: 'Pytania (ob)' },
-          { id: 'qc4', direct: '„Die Steuerpolitik wurde wieder einmal zu stark kritisiert.“', prefix: 'Er meint, ', answers: ['die Steuerpolitik sei wieder einmal zu stark kritisiert worden', 'dass die Steuerpolitik wieder einmal zu stark kritisiert worden sei'], display: 'die Steuerpolitik sei wieder einmal zu stark kritisiert worden', hint: 'Bęza Ćw. 224: Passiv Präteritum → sei … kritisiert worden.', tag: 'Strona bierna (Passiv)' },
-          { id: 'qc5', direct: '„Solche Angaben werden nicht verlangt.“', prefix: 'Er meint, ', answers: ['solche Angaben würden nicht verlangt', 'dass solche Angaben nicht verlangt würden'], display: 'solche Angaben würden nicht verlangt', hint: 'Bęza Ćw. 224: Passiv w l.mn. → würden.', tag: 'Strona bierna (Passiv)' },
-          { id: 'qc6', direct: '„Sieh dir diesen Film an!“', prefix: 'Er sagte, ', answers: ['ich solle mir diesen Film ansehen', 'dass ich mir diesen Film ansehen solle'], display: 'ich solle mir diesen Film ansehen', hint: 'Bęza Ćw. 225: dir → mir, ansehen na końcu.', tag: 'Tryb rozkazujący' },
-          { id: 'qc7', direct: '„Geht sofort nach Hause!“', prefix: 'Er sagte, ', answers: ['wir sollten sofort nach Hause gehen', 'dass wir sofort nach Hause gehen sollten'], display: 'wir sollten sofort nach Hause gehen', hint: 'Bęza Ćw. 225: ihr → wir, sollen → sollten (K2!).', tag: 'Tryb rozkazujący' },
-          { id: 'qc8', direct: 'Frau Meier schrieb dem Lehrer: „Mein Sohn war letzte Woche krank.“', prefix: 'Frau Meier schrieb dem Lehrer, ', answers: ['ihr Sohn sei letzte Woche krank gewesen', 'dass ihr Sohn letzte Woche krank gewesen sei'], display: 'ihr Sohn sei letzte Woche krank gewesen', hint: 'Bęza Ćw. 223: Präteritum „war” → Konjunktiv Perfekt „sei … gewesen”.', tag: 'Konjunktiv Perfekt' }
         ]
       }
     };
@@ -1051,18 +1066,10 @@
       navSubviewBar.classList.toggle('hidden', isHome);
       subviews.forEach(v => document.getElementById('view-' + v).classList.toggle('hidden', v !== name));
       document.querySelectorAll('[data-subnav]').forEach(btn => btn.classList.toggle('active', btn.dataset.subnav === name));
+      if (isHome) deBar.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.getElementById('btn-home-brand').addEventListener('click', () => openView('home'));
-
-    // ===================== HELPERS =====================
-    function norm(str) {
-      return (str || '').trim().replace(/[.!?]+$/g, '').replace(/\s+/g, ' ').toLowerCase();
-    }
-    function matchesAny(val, acceptedList) {
-      const n = norm(val);
-      return acceptedList.some(a => norm(a) === n);
-    }
 
     // ===================== FLASHCARDS =====================
     let fcDeck = [...FLASHCARDS];
@@ -1104,21 +1111,15 @@
         renderFlashcard();
       });
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && currentView !== 'home') { openView('home'); return; }
-      if (currentView !== 'flashcards' || e.target.tagName === 'INPUT') return;
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleFlip(); }
-      else if (e.key === 'ArrowRight') { fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard(); }
-      else if (e.key === 'ArrowLeft') { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); }
-    });
     renderFlashcard();
 
     // ===================== GRAMATYKA SUB-TABS & HINTS =====================
+    let currentGset = 'k25_1';
     document.querySelectorAll('#gram-subtabs button').forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.gset;
+        currentGset = btn.dataset.gset;
         document.querySelectorAll('#gram-subtabs button').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.gset-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'gset-' + target));
+        document.querySelectorAll('.gset-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'gset-' + currentGset));
       });
     });
 
@@ -1130,13 +1131,339 @@
       if (!show) document.getElementById('cloze-hint-box').classList.add('hidden');
     });
 
-    // --- SET 1: KARTKA 1 ---
+    // Helper: Build standard Transform Exercise Panel (with Retry Mistakes + localStorage)
+    function mountSentenceExercise(panelId, cfg) {
+      const panel = document.getElementById(panelId);
+      const listHtml = cfg.items.map((q, i) => `
+        <div class="quiz-item" data-item-id="${q.id}">
+          <div style="font-weight:700;font-size:14px">${i + 1}. ${q.prompt}</div>
+          <div class="quiz-line">
+            ${q.prefix ? `<span style="opacity:0.8">${q.prefix}</span>` : ''}
+            <input type="text" data-id="${q.id}" data-save-key="${q.id}" value="${(savedInputs[q.id] || '').replace(/"/g, '&quot;')}" placeholder="${cfg.placeholder || 'Wpisz odpowiedź…'}" class="gap-input w-flex" autocomplete="off" spellcheck="false" />
+            ${q.suffix ? `<span>${q.suffix}</span>` : ''}
+          </div>
+          <div class="gram-hint hidden" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
+          <div data-fb="${q.id}" class="hidden" style="font-size:12px"></div>
+        </div>
+      `).join('');
+
+      panel.innerHTML = `
+        <div style="margin-bottom:12px">
+          <div class="quiz-section-title">${cfg.title}</div>
+          <p style="margin:0;font-size:13px">${cfg.desc}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">${listHtml}</div>
+        <div class="actions-bar">
+          <button class="btn-primary" data-act="check">Sprawdź odpowiedzi</button>
+          <button class="btn-warn hidden" data-act="retry">Powtórz tylko błędy</button>
+          <button class="btn-sec hidden" data-act="showall">Pokaż wszystkie</button>
+          <button class="btn-sec" data-act="show">Pokaż rozwiązania</button>
+          <button class="btn-sec" data-act="clear">Wyczyść</button>
+          <span data-act="score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
+        </div>
+      `;
+
+      const retryBtn = panel.querySelector('[data-act="retry"]');
+      const showAllBtn = panel.querySelector('[data-act="showall"]');
+      const scoreEl = panel.querySelector('[data-act="score"]');
+
+      panel.querySelector('[data-act="check"]').addEventListener('click', () => {
+        let okCount = 0;
+        let wrongCount = 0;
+        cfg.items.forEach(q => {
+          const card = panel.querySelector(`[data-item-id="${q.id}"]`);
+          const inp = panel.querySelector(`input[data-id="${q.id}"]`);
+          const fb = panel.querySelector(`[data-fb="${q.id}"]`);
+          const ok = matchesAny(inp.value, q.ans);
+          inp.classList.toggle('is-ok', ok); inp.classList.toggle('is-err', !ok);
+          if (ok) { okCount++; fb.innerHTML = `<span class="txt-ok">Dobrze!</span>`; card.dataset.ok = '1'; }
+          else { wrongCount++; fb.innerHTML = `<span class="txt-err">Wzorcowo:</span> <span class="txt-ok">${q.disp}</span>`; card.dataset.ok = '0'; }
+          fb.classList.remove('hidden');
+        });
+        scoreEl.textContent = `Wynik: ${okCount} / ${cfg.items.length}`;
+        retryBtn.classList.toggle('hidden', wrongCount === 0);
+        if (wrongCount === 0) {
+          panel.querySelectorAll('.quiz-item').forEach(c => c.classList.remove('hidden'));
+          showAllBtn.classList.add('hidden');
+        }
+      });
+
+      retryBtn.addEventListener('click', () => {
+        let firstInp = null;
+        cfg.items.forEach(q => {
+          const card = panel.querySelector(`[data-item-id="${q.id}"]`);
+          const inp = panel.querySelector(`input[data-id="${q.id}"]`);
+          const fb = panel.querySelector(`[data-fb="${q.id}"]`);
+          if (card.dataset.ok === '1') {
+            card.classList.add('hidden');
+          } else {
+            card.classList.remove('hidden');
+            inp.value = ''; persistInput(q.id, '');
+            inp.classList.remove('is-ok', 'is-err');
+            fb.classList.add('hidden');
+            if (!firstInp) firstInp = inp;
+          }
+        });
+        showAllBtn.classList.remove('hidden');
+        if (firstInp) firstInp.focus();
+      });
+
+      showAllBtn.addEventListener('click', () => {
+        panel.querySelectorAll('.quiz-item').forEach(c => c.classList.remove('hidden'));
+        showAllBtn.classList.add('hidden');
+      });
+
+      panel.querySelector('[data-act="show"]').addEventListener('click', () => {
+        panel.querySelectorAll('.quiz-item').forEach(c => c.classList.remove('hidden'));
+        cfg.items.forEach(q => {
+          const inp = panel.querySelector(`input[data-id="${q.id}"]`);
+          inp.value = q.ans[0]; inp.classList.remove('is-err'); inp.classList.add('is-ok');
+        });
+        scoreEl.textContent = 'Wyświetlono rozwiązania';
+        retryBtn.classList.add('hidden'); showAllBtn.classList.add('hidden');
+      });
+
+      panel.querySelector('[data-act="clear"]').addEventListener('click', () => {
+        clearKeysByPrefix(cfg.prefixKey);
+        panel.querySelectorAll('.quiz-item').forEach(c => { c.classList.remove('hidden'); delete c.dataset.ok; });
+        panel.querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
+        panel.querySelectorAll('[data-fb]').forEach(el => el.classList.add('hidden'));
+        scoreEl.textContent = '';
+        retryBtn.classList.add('hidden'); showAllBtn.classList.add('hidden');
+      });
+    }
+
+    // Helper: Build Word-Bank Gap Exercise Panel (Zad. 2 & Zad. 8)
+    function mountGapListExercise(panelId, cfg) {
+      const panel = document.getElementById(panelId);
+      const bankHtml = `<div class="word-bank">${cfg.bank.map(w => `<span>${w}</span>`).join('')}</div>`;
+      const listHtml = cfg.items.map((q, i) => `
+        <div class="quiz-item" data-item-id="${q.id}">
+          <div class="cloze-body" style="line-height:2.0">
+            <strong>${i + 1}.</strong> ${q.before}<input type="text" data-id="${q.id}" data-save-key="${q.id}" value="${(savedInputs[q.id] || '').replace(/"/g, '&quot;')}" class="gap-input w-md" autocomplete="off" spellcheck="false" />${q.after}
+          </div>
+          <div class="gram-hint hidden" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
+          <div data-fb="${q.id}" class="hidden" style="font-size:12px"></div>
+        </div>
+      `).join('');
+
+      panel.innerHTML = `
+        <div style="margin-bottom:12px">
+          <div class="quiz-section-title">${cfg.title}</div>
+          <p style="margin:0;font-size:13px">${cfg.desc}</p>
+        </div>
+        ${bankHtml}
+        <div style="display:flex;flex-direction:column;gap:10px">${listHtml}</div>
+        <div class="actions-bar">
+          <button class="btn-primary" data-act="check">Sprawdź odpowiedzi</button>
+          <button class="btn-warn hidden" data-act="retry">Powtórz tylko błędy</button>
+          <button class="btn-sec hidden" data-act="showall">Pokaż wszystkie</button>
+          <button class="btn-sec" data-act="show">Pokaż rozwiązania</button>
+          <button class="btn-sec" data-act="clear">Wyczyść</button>
+          <span data-act="score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
+        </div>
+      `;
+
+      const retryBtn = panel.querySelector('[data-act="retry"]');
+      const showAllBtn = panel.querySelector('[data-act="showall"]');
+      const scoreEl = panel.querySelector('[data-act="score"]');
+
+      panel.querySelector('[data-act="check"]').addEventListener('click', () => {
+        let okCount = 0, wrongCount = 0;
+        cfg.items.forEach(q => {
+          const card = panel.querySelector(`[data-item-id="${q.id}"]`);
+          const inp = panel.querySelector(`input[data-id="${q.id}"]`);
+          const fb = panel.querySelector(`[data-fb="${q.id}"]`);
+          const ok = matchesAny(inp.value, q.ans);
+          inp.classList.toggle('is-ok', ok); inp.classList.toggle('is-err', !ok);
+          if (ok) { okCount++; fb.innerHTML = `<span class="txt-ok">Dobrze!</span>`; card.dataset.ok = '1'; }
+          else { wrongCount++; fb.innerHTML = `<span class="txt-err">Poprawnie:</span> <span class="txt-ok">${q.ans.join(' / ')}</span>`; card.dataset.ok = '0'; }
+          fb.classList.remove('hidden');
+        });
+        scoreEl.textContent = `Wynik: ${okCount} / ${cfg.items.length}`;
+        retryBtn.classList.toggle('hidden', wrongCount === 0);
+        if (wrongCount === 0) { panel.querySelectorAll('.quiz-item').forEach(c => c.classList.remove('hidden')); showAllBtn.classList.add('hidden'); }
+      });
+
+      retryBtn.addEventListener('click', () => {
+        let firstInp = null;
+        cfg.items.forEach(q => {
+          const card = panel.querySelector(`[data-item-id="${q.id}"]`);
+          const inp = panel.querySelector(`input[data-id="${q.id}"]`);
+          const fb = panel.querySelector(`[data-fb="${q.id}"]`);
+          if (card.dataset.ok === '1') card.classList.add('hidden');
+          else {
+            card.classList.remove('hidden');
+            inp.value = ''; persistInput(q.id, '');
+            inp.classList.remove('is-ok', 'is-err');
+            fb.classList.add('hidden');
+            if (!firstInp) firstInp = inp;
+          }
+        });
+        showAllBtn.classList.remove('hidden');
+        if (firstInp) firstInp.focus();
+      });
+
+      showAllBtn.addEventListener('click', () => {
+        panel.querySelectorAll('.quiz-item').forEach(c => c.classList.remove('hidden'));
+        showAllBtn.classList.add('hidden');
+      });
+
+      panel.querySelector('[data-act="show"]').addEventListener('click', () => {
+        panel.querySelectorAll('.quiz-item').forEach(c => c.classList.remove('hidden'));
+        cfg.items.forEach(q => {
+          const inp = panel.querySelector(`input[data-id="${q.id}"]`);
+          inp.value = q.ans[0]; inp.classList.remove('is-err'); inp.classList.add('is-ok');
+        });
+        scoreEl.textContent = 'Wyświetlono rozwiązania';
+        retryBtn.classList.add('hidden'); showAllBtn.classList.add('hidden');
+      });
+
+      panel.querySelector('[data-act="clear"]').addEventListener('click', () => {
+        clearKeysByPrefix(cfg.prefixKey);
+        panel.querySelectorAll('.quiz-item').forEach(c => { c.classList.remove('hidden'); delete c.dataset.ok; });
+        panel.querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
+        panel.querySelectorAll('[data-fb]').forEach(el => el.classList.add('hidden'));
+        scoreEl.textContent = '';
+        retryBtn.classList.add('hidden'); showAllBtn.classList.add('hidden');
+      });
+    }
+
+    // Mount Karta 25 Exercises 1..8
+    mountSentenceExercise('gset-k25_1', {
+      title: 'Karta 25 · Zadanie 1 (str. 92) — Przekształć mowę zależną na niezależną',
+      desc: 'Przykład: Kai hat gesagt, er studiere in den USA. → Kai hat gesagt: „Ich studiere in den USA.“ (Cudzysłowy nie są wymagane.)',
+      prefixKey: 'k25_1_', items: K25_1, placeholder: 'Wpisz cytat w mowie niezależnej…'
+    });
+    mountGapListExercise('gset-k25_2', {
+      title: 'Karta 25 · Zadanie 2 (str. 92) — Uzupełnij zdania podanymi czasownikami',
+      desc: 'Wpisz odpowiedni czasownik z ramki w każdą lukę.',
+      bank: ['gehe', 'habe', 'könnten', 'müsse', 'sei', 'seien', 'werdest', 'würden'],
+      prefixKey: 'k25_2_', items: K25_2
+    });
+    mountSentenceExercise('gset-k25_3', {
+      title: 'Karta 25 · Zadanie 3 (str. 92) — Ułóż zdania z rozsypanki',
+      desc: 'Rozpocznij każde zdanie od pogrubionego wyrazu.',
+      prefixKey: 'k25_3_', items: K25_3, placeholder: 'Ułóż pełne zdanie…'
+    });
+    mountSentenceExercise('gset-k25_4', {
+      title: 'Karta 25 · Zadanie 4 (str. 92) — Mowa zależna w Konjunktiv I Präsens',
+      desc: 'Użyj spójnika podanego w nawiasie (dass / ob) i pamiętaj o formach du / ihr!',
+      prefixKey: 'k25_4_', items: K25_4, placeholder: 'Dokończ zdanie (z dass / ob)…'
+    });
+    mountSentenceExercise('gset-k25_5', {
+      title: 'Karta 25 · Zadanie 5 (str. 92–93) — Napisz podane zdania w mowie zależnej',
+      desc: 'Możesz pisać bez „dass” (szyk prosty) albo z „dass” — obie wersje są akceptowane.',
+      prefixKey: 'k25_5_', items: K25_5, placeholder: 'Dokończ w mowie zależnej…'
+    });
+    mountSentenceExercise('gset-k25_6', {
+      title: 'Karta 25 · Zadanie 6 (str. 93) — Mowa zależna z użyciem Konditional I',
+      desc: 'Zastosuj formę würde / würdest / würden + Infinitiv (z „dass” lub bez).',
+      prefixKey: 'k25_6_', items: K25_6, placeholder: 'Dokończ w Konditional I…'
+    });
+    mountSentenceExercise('gset-k25_7', {
+      title: 'Karta 25 · Zadanie 7 (str. 93) — Mowa zależna (mix K1 / K2 / Passiv)',
+      desc: 'Zwróć uwagę na nawiasy (dass) oraz na zamianę zaimków.',
+      prefixKey: 'k25_7_', items: K25_7, placeholder: 'Dokończ w mowie zależnej…'
+    });
+    mountGapListExercise('gset-k25_8', {
+      title: 'Karta 25 · Zadanie 8 (str. 93) — Uzupełnij formami Konjunktiv I Futur',
+      desc: 'Wybierz właściwą formę czasownika posiłkowego z ramki.',
+      bank: ['werde (×2)', 'würdet', 'werdest', 'würde', 'würden (×3)'],
+      prefixKey: 'k25_8_', items: K25_8
+    });
+
+    // Mount Karta 25 Exercise 9 (Vera's letter)
+    (function mountVera() {
+      const panel = document.getElementById('gset-k25_9');
+      const vInp = (id) => {
+        const g = K25_9_GAPS.find(x => x.id === id);
+        const key = 'k25_9_' + id;
+        return `<span class="gap-wrap"><input type="text" data-v="${id}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" class="gap-input ${g.w}" autocomplete="off" spellcheck="false" /><span class="gap-verb">(<em>${g.verb}</em>)</span></span>`;
+      };
+      panel.innerHTML = `
+        <div style="margin-bottom:12px">
+          <div class="quiz-section-title">Karta 25 · Zadanie 9 (str. 93) — Sformułuj tekst w mowie zależnej (16 luk)</div>
+          <p style="margin:0;font-size:13px">Przekształć list Very na mowę zależną (wszystkie czasowniki w Präteritum przechodzą na Konjunktiv Perfekt!).</p>
+        </div>
+        <div class="subcard" style="font-size:13px;margin-bottom:12px;opacity:0.86">
+          <strong>Oryginał:</strong> Vera schrieb mir: „Mein Verlobter schenkte mir gestern einen Diamantring und sagte zu mir: Wir sind füreinander geschaffen. Ich werde dich immer lieben und meine Liebe hört nie auf. Ich fuhr in mein Heimatdorf und kaufte dort ein Grundstück. Auf dem Grundstück pflanzte ich einen Baum. Dort werde ich auch ein Haus für uns bauen. Wir werden in der Dorfkirche heiraten und in das Haus ziehen. Wir werden für immer zusammenbleiben, bis dass der Tod uns scheidet. Wie romantisch!“
+        </div>
+        <div class="subcard cloze-body">
+          Vera schrieb mir, ihr Verlobter ${vInp('v1')} ihr gestern einen Diamantring ${vInp('v2')} und zu ihr ${vInp('v3')}, sie ${vInp('v4')} füreinander geschaffen.
+          Er ${vInp('v5')} sie immer lieben und seine Liebe ${vInp('v6')} nie auf.
+          Er ${vInp('v7')} in sein Heimatdorf ${vInp('v8')} und ${vInp('v9')} dort ein Grundstück ${vInp('v10')}.
+          Auf dem Grundstück ${vInp('v11')} er einen Baum ${vInp('v12')}.
+          Dort ${vInp('v13')} er auch ein Haus für sie bauen.
+          Sie ${vInp('v14')} in der Dorfkirche heiraten und in das Haus ziehen.
+          Sie ${vInp('v15')} für immer zusammenbleiben, bis dass der Tod sie ${vInp('v16')}.
+        </div>
+        <div class="gram-hint hidden hint-box">${K25_9_GAPS.map((g, i) => `<div><strong>${i + 1}. (${g.verb}):</strong> ${g.hint}</div>`).join('')}</div>
+        <div class="actions-bar">
+          <button class="btn-primary" id="v9-check">Sprawdź odpowiedzi</button>
+          <button class="btn-warn hidden" id="v9-retry">Powtórz tylko błędy</button>
+          <button class="btn-sec" id="v9-show">Pokaż rozwiązania</button>
+          <button class="btn-sec" id="v9-clear">Wyczyść</button>
+          <span id="v9-score" style="margin-left:auto;font-weight:700;font-size:15px"></span>
+        </div>
+        <div id="v9-fb" class="fb-list hidden"></div>
+      `;
+
+      const retryBtn = document.getElementById('v9-retry');
+      document.getElementById('v9-check').addEventListener('click', () => {
+        let okCount = 0; const wrongs = [];
+        K25_9_GAPS.forEach((g, idx) => {
+          const inp = panel.querySelector(`input[data-v="${g.id}"]`);
+          const ok = matchesAny(inp.value, g.ans);
+          inp.classList.toggle('is-ok', ok); inp.classList.toggle('is-err', !ok);
+          if (ok) okCount++;
+          else wrongs.push(`<div class="fb-item"><strong>Luka ${idx + 1} (${g.verb}):</strong> poprawnie <span class="txt-ok">${g.ans[0]}</span> — ${g.hint}</div>`);
+        });
+        document.getElementById('v9-score').textContent = `Wynik: ${okCount} / ${K25_9_GAPS.length}`;
+        const fb = document.getElementById('v9-fb');
+        fb.innerHTML = wrongs.length ? wrongs.join('') : `<div class="fb-item txt-ok">Bezbłędnie! Cały tekst Very opanowany!</div>`;
+        fb.classList.remove('hidden');
+        retryBtn.classList.toggle('hidden', wrongs.length === 0);
+      });
+      retryBtn.addEventListener('click', () => {
+        let first = null;
+        K25_9_GAPS.forEach(g => {
+          const inp = panel.querySelector(`input[data-v="${g.id}"]`);
+          if (!inp.classList.contains('is-ok')) {
+            inp.value = ''; persistInput('k25_9_' + g.id, '');
+            inp.classList.remove('is-err');
+            if (!first) first = inp;
+          }
+        });
+        document.getElementById('v9-fb').classList.add('hidden');
+        if (first) first.focus();
+      });
+      document.getElementById('v9-show').addEventListener('click', () => {
+        K25_9_GAPS.forEach(g => {
+          const inp = panel.querySelector(`input[data-v="${g.id}"]`);
+          inp.value = g.ans[0]; inp.classList.remove('is-err'); inp.classList.add('is-ok');
+        });
+        document.getElementById('v9-score').textContent = 'Wyświetlono rozwiązania';
+        retryBtn.classList.add('hidden');
+      });
+      document.getElementById('v9-clear').addEventListener('click', () => {
+        clearKeysByPrefix('k25_9_');
+        panel.querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
+        document.getElementById('v9-fb').classList.add('hidden');
+        document.getElementById('v9-score').textContent = '';
+        retryBtn.classList.add('hidden');
+      });
+    })();
+
+    // ===================== KARTKA 1 (HOMEOFFICE) =====================
     function gapHTML(id, wClass = 'w-md') {
       const g = CLOZE_GAPS.find(x => x.id === id);
-      return `<span class="gap-wrap"><input type="text" data-gap="${id}" class="gap-input ${wClass}" autocomplete="off" spellcheck="false" /><span class="gap-verb">(${id}) <em>${g.verb}</em></span><button type="button" data-hint-for="${id}" class="hint-btn cloze-hint-btn hidden" title="Podpowiedź">?</button></span>`;
+      const key = 'k1_' + id;
+      return `<span class="gap-wrap"><input type="text" data-gap="${id}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" class="gap-input ${wClass}" autocomplete="off" spellcheck="false" /><span class="gap-verb">(${id}) <em>${g.verb}</em></span><button type="button" data-hint-for="${id}" class="hint-btn cloze-hint-btn hidden" title="Podpowiedź">?</button></span>`;
     }
     function gapPartHTML(id, partIdx, wClass = 'w-sm') {
-      return `<input type="text" data-gap="${id}" data-part="${partIdx}" class="gap-input ${wClass}" autocomplete="off" spellcheck="false" />`;
+      const key = `k1_${id}_${partIdx}`;
+      return `<input type="text" data-gap="${id}" data-part="${partIdx}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" class="gap-input ${wClass}" autocomplete="off" spellcheck="false" />`;
     }
     const clozeContainer = document.getElementById('cloze-text');
     clozeContainer.innerHTML = `
@@ -1165,6 +1492,7 @@
         box.classList.remove('hidden');
       }
     });
+    const clozeRetryBtn = document.getElementById('cloze-retry');
     document.getElementById('cloze-check').addEventListener('click', () => {
       let score = 0; const fbItems = [];
       CLOZE_GAPS.forEach(g => {
@@ -1189,6 +1517,19 @@
       const fb = document.getElementById('cloze-feedback');
       fb.innerHTML = fbItems.length ? fbItems.join('') : `<div class="fb-item txt-ok">Bezbłędnie! Wszystkie 21 luk z Kartki 1 rozwiązane poprawnie.</div>`;
       fb.classList.remove('hidden');
+      clozeRetryBtn.classList.toggle('hidden', fbItems.length === 0);
+    });
+    clozeRetryBtn.addEventListener('click', () => {
+      let first = null;
+      clozeContainer.querySelectorAll('input').forEach(inp => {
+        if (!inp.classList.contains('is-ok')) {
+          inp.value = ''; persistInput(inp.dataset.saveKey, '');
+          inp.classList.remove('is-err');
+          if (!first) first = inp;
+        }
+      });
+      document.getElementById('cloze-feedback').classList.add('hidden');
+      if (first) first.focus();
     });
     document.getElementById('cloze-show').addEventListener('click', () => {
       CLOZE_GAPS.forEach(g => {
@@ -1204,155 +1545,153 @@
         }
       });
       document.getElementById('cloze-score-msg').textContent = 'Wyświetlono rozwiązania';
+      clozeRetryBtn.classList.add('hidden');
     });
     document.getElementById('cloze-clear').addEventListener('click', () => {
+      clearKeysByPrefix('k1_');
       clozeContainer.querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
       document.getElementById('cloze-feedback').classList.add('hidden');
       document.getElementById('cloze-score-msg').textContent = '';
+      clozeRetryBtn.classList.add('hidden');
     });
 
-    // --- SET 2: BĘZA ĆW. 222 ---
-    const b222Container = document.getElementById('b222-list');
-    const b222AllGaps = [];
-    b222Container.innerHTML = BEZA_222.map(item => {
-      const html = item.parts.map(p => {
-        if (typeof p === 'string') return p;
-        b222AllGaps.push(p);
-        return `<span class="gap-wrap"><input type="text" data-b222="${p.id}" class="gap-input ${p.w}" autocomplete="off" spellcheck="false" /><span class="gap-verb">(<em>${p.verb}</em>)</span></span>`;
-      }).join('');
-      return `
-        <div class="quiz-item">
-          <div class="cloze-body" style="line-height:2.1"><strong>${item.num}.</strong> ${html}</div>
-          <div class="gram-hint hidden" style="font-size:12px;opacity:0.78">Podpowiedź: ${item.hint}</div>
-          <div data-b222-fb="${item.num}" class="hidden" style="font-size:12px"></div>
+    // ===================== RAPID TRAINER: K1 vs K2 =====================
+    let trDeck = [...TRAINER_ITEMS];
+    let trIdx = 0;
+    let trAnswered = false;
+    let trCorrect = 0;
+    let trWrongs = [];
+    const trMount = document.getElementById('trainer-mount');
+
+    function renderTrainer() {
+      if (trIdx >= trDeck.length) {
+        trMount.innerHTML = `
+          <div class="trainer-box">
+            <small style="margin:0">Koniec rundy</small>
+            <div class="trainer-prompt">Wynik: ${trCorrect} / ${trDeck.length}</div>
+            <div class="trainer-ctx">${trWrongs.length ? `Liczba błędów do powtórki: ${trWrongs.length}` : 'Perfekcyjnie! Masz pełny automatyzm w Ersatzregel.'}</div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              ${trWrongs.length ? `<button class="btn-warn" id="tr-retry-wrong">Powtórz tylko błędy (${trWrongs.length})</button>` : ''}
+              <button class="btn-primary" id="tr-restart">Nowa runda (20 pytań)</button>
+            </div>
+          </div>
+        `;
+        const rw = document.getElementById('tr-retry-wrong');
+        if (rw) rw.addEventListener('click', () => { trDeck = [...trWrongs]; trIdx = 0; trCorrect = 0; trWrongs = []; trAnswered = false; renderTrainer(); });
+        document.getElementById('tr-restart').addEventListener('click', () => { trDeck = [...TRAINER_ITEMS]; trIdx = 0; trCorrect = 0; trWrongs = []; trAnswered = false; renderTrainer(); });
+        return;
+      }
+      const item = trDeck[trIdx];
+      trAnswered = false;
+      trMount.innerHTML = `
+        <div class="trainer-box">
+          <div class="fc-meta" style="margin:0"><span>Pytanie ${trIdx + 1} z ${trDeck.length}</span><span>K1 czy K2?</span></div>
+          <div class="trainer-prompt">${item.prompt}</div>
+          <div class="trainer-ctx">${item.ctx}</div>
+          <div class="trainer-choices">
+            <button class="trainer-btn" data-tr="K1">1 · Zostaje Konjunktiv I</button>
+            <button class="trainer-btn" data-tr="K2">2 · Zamień na K2 / würde</button>
+          </div>
+          <div id="tr-fb" class="hidden" style="font-size:14px;line-height:1.5"></div>
+          <div id="tr-next-wrap" class="hidden"><button class="btn-primary" id="tr-next">Następne →</button></div>
         </div>
       `;
-    }).join('');
-
-    document.getElementById('b222-check').addEventListener('click', () => {
-      let score = 0;
-      BEZA_222.forEach(item => {
-        const gaps = item.parts.filter(p => typeof p !== 'string');
-        const wrongs = [];
-        gaps.forEach(g => {
-          const inp = b222Container.querySelector(`input[data-b222="${g.id}"]`);
-          const ok = matchesAny(inp.value, g.ans);
-          inp.classList.toggle('is-ok', ok); inp.classList.toggle('is-err', !ok);
-          if (ok) score++; else wrongs.push(`${g.verb} → <strong>${g.ans.join(' / ')}</strong>`);
-        });
-        const fb = b222Container.querySelector(`[data-b222-fb="${item.num}"]`);
-        fb.innerHTML = wrongs.length ? `<span class="txt-err">Poprawnie:</span> <span class="txt-ok">${wrongs.join('; ')}</span>` : `<span class="txt-ok">Dobrze!</span>`;
-        fb.classList.remove('hidden');
+      trMount.querySelectorAll('[data-tr]').forEach(btn => {
+        btn.addEventListener('click', () => answerTrainer(btn.dataset.tr));
       });
-      document.getElementById('b222-score').textContent = `Wynik: ${score} / ${b222AllGaps.length}`;
-    });
-    document.getElementById('b222-show').addEventListener('click', () => {
-      b222AllGaps.forEach(g => {
-        const inp = b222Container.querySelector(`input[data-b222="${g.id}"]`);
-        inp.value = g.ans[0]; inp.classList.remove('is-err'); inp.classList.add('is-ok');
-      });
-      document.getElementById('b222-score').textContent = 'Wyświetlono rozwiązania';
-    });
-    document.getElementById('b222-clear').addEventListener('click', () => {
-      b222Container.querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
-      b222Container.querySelectorAll('[data-b222-fb]').forEach(el => el.classList.add('hidden'));
-      document.getElementById('b222-score').textContent = '';
-    });
-
-    // --- GENERIC TRANSFORM LIST BUILDER (Bęza 224, 225, 223) ---
-    function mountTransformSet(listId, data, checkBtnId, showBtnId, clearBtnId, scoreId) {
-      const container = document.getElementById(listId);
-      container.innerHTML = data.map((q, i) => `
-        <div class="quiz-item">
-          <div style="font-weight:700;font-size:14px">${i + 1}. ${q.direct}</div>
-          <div class="quiz-line">
-            <span style="opacity:0.8">${q.prefix}</span>
-            <input type="text" data-tf="${q.id}" placeholder="Wpisz w mowie zależnej…" class="gap-input w-flex" autocomplete="off" spellcheck="false" />
-            <span>.</span>
-          </div>
-          <div class="gram-hint hidden" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
-          <div data-tffb="${q.id}" class="hidden" style="font-size:12px"></div>
-        </div>
-      `).join('');
-
-      document.getElementById(checkBtnId).addEventListener('click', () => {
-        let score = 0;
-        data.forEach(q => {
-          const inp = container.querySelector(`input[data-tf="${q.id}"]`);
-          const fb = container.querySelector(`[data-tffb="${q.id}"]`);
-          const ok = matchesAny(inp.value, q.ans);
-          inp.classList.toggle('is-ok', ok); inp.classList.toggle('is-err', !ok);
-          if (ok) { score++; fb.innerHTML = `<span class="txt-ok">Dobrze!</span>`; }
-          else fb.innerHTML = `<span class="txt-err">Wzorcowo:</span> <span class="txt-ok">${q.disp}</span>`;
-          fb.classList.remove('hidden');
-        });
-        document.getElementById(scoreId).textContent = `Wynik: ${score} / ${data.length}`;
-      });
-      document.getElementById(showBtnId).addEventListener('click', () => {
-        data.forEach(q => {
-          const inp = container.querySelector(`input[data-tf="${q.id}"]`);
-          inp.value = q.ans[0]; inp.classList.remove('is-err'); inp.classList.add('is-ok');
-        });
-        document.getElementById(scoreId).textContent = 'Wyświetlono rozwiązania';
-      });
-      document.getElementById(clearBtnId).addEventListener('click', () => {
-        container.querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
-        container.querySelectorAll('[data-tffb]').forEach(el => el.classList.add('hidden'));
-        document.getElementById(scoreId).textContent = '';
-      });
+      document.getElementById('tr-next').addEventListener('click', () => { trIdx++; renderTrainer(); });
     }
 
-    mountTransformSet('b224-list', BEZA_224, 'b224-check', 'b224-show', 'b224-clear', 'b224-score');
-    mountTransformSet('b225-list', BEZA_225, 'b225-check', 'b225-show', 'b225-clear', 'b225-score');
-    mountTransformSet('b223-list', BEZA_223, 'b223-check', 'b223-show', 'b223-clear', 'b223-score');
+    function answerTrainer(choice) {
+      if (trAnswered) return;
+      trAnswered = true;
+      const item = trDeck[trIdx];
+      const ok = choice === item.ans;
+      if (ok) trCorrect++; else trWrongs.push(item);
+      trMount.querySelectorAll('[data-tr]').forEach(btn => {
+        if (btn.dataset.tr === item.ans) btn.classList.add('t-ok');
+        else if (btn.dataset.tr === choice) btn.classList.add('t-err');
+      });
+      const fb = document.getElementById('tr-fb');
+      fb.innerHTML = `<div class="${ok ? 'txt-ok' : 'txt-err'}">${ok ? 'Dobrze!' : 'Błąd!'} Poprawna forma: <strong>${item.form}</strong></div><div style="opacity:0.82;margin-top:4px">${item.why}</div>`;
+      fb.classList.remove('hidden');
+      document.getElementById('tr-next-wrap').classList.remove('hidden');
+    }
+    renderTrainer();
 
-    // ===================== MOCK QUIZ (SET A & SET B) =====================
+    // ===================== KEYBOARD SHORTCUTS =====================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currentView !== 'home') { openView('home'); return; }
+      if (e.target.tagName === 'INPUT') return;
+      if (currentView === 'flashcards') {
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleFlip(); }
+        else if (e.key === 'ArrowRight') { fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard(); }
+        else if (e.key === 'ArrowLeft') { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); }
+      } else if (currentView === 'cloze' && currentGset === 'trainer') {
+        if (!trAnswered && e.key === '1') answerTrainer('K1');
+        else if (!trAnswered && e.key === '2') answerTrainer('K2');
+        else if (trAnswered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); trIdx++; renderTrainer(); }
+      }
+    });
+
+    // ===================== MOCK QUIZ =====================
     let currentQuizSet = 'A';
     const quizBody = document.getElementById('quiz-body');
     const quizHintsToggle = document.getElementById('quiz-hints-toggle');
+    const quizRetryBtn = document.getElementById('quiz-retry');
 
     function renderQuizSet(setKey) {
       currentQuizSet = setKey;
       const S = QUIZ_SETS[setKey];
       const showHints = quizHintsToggle.checked;
 
-      const partAHtml = S.partA.map((q, i) => `
-        <div class="quiz-item">
-          <div style="font-weight:700;font-size:14px">${i + 1}. ${q.prompt}</div>
-          <input type="text" data-qid="${q.id}" placeholder="Wpisz formę…" class="gap-input w-full" autocomplete="off" spellcheck="false" />
-          <div class="quiz-hint ${showHints ? '' : 'hidden'}" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
-          <div data-qfb="${q.id}" class="hidden" style="font-size:12px"></div>
-        </div>
-      `).join('');
+      const partAHtml = S.partA.map((q, i) => {
+        const key = `quiz_${setKey}_${q.id}`;
+        return `
+          <div class="quiz-item">
+            <div style="font-weight:700;font-size:14px">${i + 1}. ${q.prompt}</div>
+            <input type="text" data-qid="${q.id}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" placeholder="Wpisz formę…" class="gap-input w-full" autocomplete="off" spellcheck="false" />
+            <div class="quiz-hint ${showHints ? '' : 'hidden'}" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
+            <div data-qfb="${q.id}" class="hidden" style="font-size:12px"></div>
+          </div>
+        `;
+      }).join('');
 
       const qbInp = (id, w = 'w-md') => {
         const q = S.partB.find(x => x.id === id);
-        return `<span class="gap-wrap"><input type="text" data-qid="${id}" class="gap-input ${w}" autocomplete="off" spellcheck="false" /><span class="gap-verb">(<em>${q.verb}</em>)</span></span>`;
+        const key = `quiz_${setKey}_${id}`;
+        return `<span class="gap-wrap"><input type="text" data-qid="${id}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" class="gap-input ${w}" autocomplete="off" spellcheck="false" /><span class="gap-verb">(<em>${q.verb}</em>)</span></span>`;
       };
-      const qbPart = (id, part, w = 'w-sm') => `<input type="text" data-qid="${id}" data-qpart="${part}" class="gap-input ${w}" autocomplete="off" spellcheck="false" />`;
+      const qbPart = (id, part, w = 'w-sm') => {
+        const key = `quiz_${setKey}_${id}_${part}`;
+        return `<input type="text" data-qid="${id}" data-qpart="${part}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" class="gap-input ${w}" autocomplete="off" spellcheck="false" />`;
+      };
 
-      const partCHtml = S.partC.map((q, i) => `
-        <div class="quiz-item">
-          <div style="font-weight:700;font-size:14px">${i + 1}. ${q.direct}</div>
-          <div class="quiz-line">
-            <span style="opacity:0.8">${q.prefix}</span>
-            <input type="text" data-qid="${q.id}" placeholder="Dokończ w mowie zależnej…" class="gap-input w-flex" autocomplete="off" spellcheck="false" />
-            <span>.</span>
+      const partCHtml = S.partC.map((q, i) => {
+        const key = `quiz_${setKey}_${q.id}`;
+        return `
+          <div class="quiz-item">
+            <div style="font-weight:700;font-size:14px">${i + 1}. ${q.direct}</div>
+            <div class="quiz-line">
+              <span style="opacity:0.8">${q.prefix}</span>
+              <input type="text" data-qid="${q.id}" data-save-key="${key}" value="${(savedInputs[key] || '').replace(/"/g, '&quot;')}" placeholder="Dokończ w mowie zależnej…" class="gap-input w-flex" autocomplete="off" spellcheck="false" />
+              <span>.</span>
+            </div>
+            <div class="quiz-hint ${showHints ? '' : 'hidden'}" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
+            <div data-qfb="${q.id}" class="hidden" style="font-size:12px"></div>
           </div>
-          <div class="quiz-hint ${showHints ? '' : 'hidden'}" style="font-size:12px;opacity:0.78">Podpowiedź: ${q.hint}</div>
-          <div data-qfb="${q.id}" class="hidden" style="font-size:12px"></div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       quizBody.innerHTML = `
         <div style="margin-bottom:24px">
-          <div class="quiz-section-title">Zadanie 1 (5 pkt) — Odmiana w Konjunktiv I lub zastąpienie przez Konjunktiv II</div>
-          <p style="margin:0 0 12px;font-size:13px">Wpisz poprawną formę dla podanej osoby (jeśli K1 = Indikativ, użyj K2 lub <em>würde + Infinitiv</em>).</p>
+          <div class="quiz-section-title">Zadanie 1 (5 pkt) — Odmiana w Konjunktiv I lub zastąpienie przez K2</div>
+          <p style="margin:0 0 12px;font-size:13px">Wpisz poprawną formę dla podanej osoby.</p>
           <div class="grid-2">${partAHtml}</div>
         </div>
         <div style="margin-bottom:24px;padding-top:18px;border-top:1px solid rgba(18,50,82,0.12)">
           <div class="quiz-section-title">${S.partBTitle}</div>
-          <p style="margin:0 0 12px;font-size:13px">Uzupełnij tekst w mowie zależnej (Konjunktiv I lub II).</p>
+          <p style="margin:0 0 12px;font-size:13px">Uzupełnij luki w mowie zależnej (Konjunktiv I lub II).</p>
           <div class="subcard cloze-body">
             ${S.partBHtml(qbInp, qbPart)}
             <div class="quiz-hint ${showHints ? '' : 'hidden'}" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(18,50,82,0.1);font-size:12px;line-height:1.6">
@@ -1362,12 +1701,13 @@
           </div>
         </div>
         <div style="padding-top:18px;border-top:1px solid rgba(18,50,82,0.12)">
-          <div class="quiz-section-title">Zadanie 3 (8 pkt) — Przekształć mowę niezależną na zależną (Indirekte Rede)</div>
-          <p style="margin:0 0 12px;font-size:13px">Dokończ zdania w mowie zależnej. Pamiętaj o czasach, zaimkach, pytaniach (<em>ob / W-Fragen</em>) i rozkazach (<em>sollen / mögen</em>).</p>
+          <div class="quiz-section-title">Zadanie 3 (8 pkt) — Przekształć mowę niezależną na zależną</div>
+          <p style="margin:0 0 12px;font-size:13px">Pamiętaj o czasach, zaimkach, pytaniach (<em>ob / W-Fragen</em>) i rozkazach (<em>sollen / mögen</em>).</p>
           <div style="display:flex;flex-direction:column;gap:12px">${partCHtml}</div>
         </div>
       `;
       document.getElementById('quiz-result').classList.add('hidden');
+      quizRetryBtn.classList.add('hidden');
     }
 
     document.querySelectorAll('#quiz-set-tabs button').forEach(btn => {
@@ -1376,7 +1716,6 @@
         renderQuizSet(btn.dataset.qset);
       });
     });
-
     quizHintsToggle.addEventListener('change', () => {
       document.querySelectorAll('.quiz-hint').forEach(el => el.classList.toggle('hidden', !quizHintsToggle.checked));
     });
@@ -1392,8 +1731,7 @@
 
     document.getElementById('quiz-check').addEventListener('click', () => {
       const S = QUIZ_SETS[currentQuizSet];
-      let score = 0;
-      const weakTags = {};
+      let score = 0; const weakTags = {};
       const addWeak = (tag) => { weakTags[tag] = (weakTags[tag] || 0) + 1; };
 
       S.partA.forEach(q => {
@@ -1426,7 +1764,7 @@
         }
       });
       const bFb = document.getElementById('quiz-b-fb');
-      bFb.innerHTML = bFbLines.length ? bFbLines.join('') : `<div class="txt-ok">Wszystkie 7 luk w tekście poprawnie!</div>`;
+      bFb.innerHTML = bFbLines.length ? bFbLines.join('') : `<div class="txt-ok">Wszystkie 7 luk poprawnie!</div>`;
       bFb.classList.remove('hidden');
 
       S.partC.forEach(q => {
@@ -1457,12 +1795,39 @@
         ` : `<div class="txt-ok">Świetny wynik! Materiał z Konjunktiv I opanowany.</div>`}
       `;
       res.classList.remove('hidden');
+      quizRetryBtn.classList.toggle('hidden', score === 20);
       res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
-    document.getElementById('quiz-reset').addEventListener('click', () => renderQuizSet(currentQuizSet));
+    quizRetryBtn.addEventListener('click', () => {
+      let first = null;
+      quizBody.querySelectorAll('input[type="text"]').forEach(inp => {
+        if (!inp.classList.contains('is-ok')) {
+          inp.value = ''; persistInput(inp.dataset.saveKey, '');
+          inp.classList.remove('is-err');
+          if (!first) first = inp;
+        }
+      });
+      quizBody.querySelectorAll('[data-qfb]').forEach(el => {
+        if (!el.querySelector('.txt-ok') || el.querySelector('.txt-err')) el.classList.add('hidden');
+      });
+      document.getElementById('quiz-result').classList.add('hidden');
+      if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.focus(); }
+    });
+
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      clearKeysByPrefix(`quiz_${currentQuizSet}_`);
+      renderQuizSet(currentQuizSet);
+    });
 
     renderQuizSet('A');
+
+    // ===================== SERVICE WORKER (OFFLINE PWA) =====================
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
